@@ -1,0 +1,3 @@
+PinkRoseLittlePixel2DEngine_v6_45_font_runtime.zip
+SHA-256: 7d886ff877e71e8a046f32489efc736ade4179d94a1d3ca7d3d1940550ac2e95
+Local validated package size: 6416024 bytes
