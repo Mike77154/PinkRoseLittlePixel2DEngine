@@ -1,0 +1,62 @@
+PinkRoseLittlePixel2DEngine v6.45 FONT RUNTIME validation
+========================================
+
+Clean full-engine build:
+  build_headless_gcc.sh : PASS
+
+240-frame engine smoke:
+  projectiles=9 hits=0 pickups=1
+  gx2d_writes=1394 ddsl_emits=914
+  fluidum=15/15
+  camera=320x180 scene=640x360 cam=88,178
+  sprite_tiling draws_last_frame=114
+  visual_attach foot_error_px=0
+  clean package Text config intentionally has no font asset, so 5x7 fallback is expected.
+
+1000-frame engine parity:
+  projectiles=9 hits=0 pickups=1
+  gx2d_writes=4434 ddsl_emits=2434
+  fluidum=15/15
+  text draws=16000 using fallback when no project font is configured.
+
+Standalone font runtime with local fixtures (font files are NOT bundled):
+  TTF: Amiri-Regular.ttf
+  OTF/CFF: TlwgMono.otf
+  PASS fonts=2 styles=4 fontdraw>0 fallback=0 otf>0
+  DroVerb `show text@body:proof ...` PASS
+
+ASan + UBSan on TTF + OTF/CFF runtime:
+  PASS
+
+Additional local-container fixture coverage (font files are NOT bundled):
+  WOFF1 -> SFNT/TrueType path: PASS
+  CFF2 variable OpenType font -> CFF2 outline raster: PASS
+  WOFF2 -> SFNT with optional fixed-arena Brotli adapter: PASS
+  EOT SFNT scan route: PASS during development fixture test
+
+Full-engine temporary real-font tests:
+  TTF configured as DefaultFont: font_loaded=1, raster=1, kind=TTF, fallback=0 PASS
+  OTF/CFF configured as DefaultFont: font_loaded=1, raster=1, kind=CFF, fallback=0 PASS
+  config restored byte-for-byte afterward.
+
+DDSL2 font/displayable test:
+  `show text@audit:proof HELLO_FONT_RUNTIME`
+  font_loaded=1, shows=1, fallback=0 PASS
+  GeneralConfig.cfg restored SHA-256:
+    80bccea9880ac17e3324d8ae63955a79da1481d5cc321b2a197c588d1c55fe2b
+  actor_motion.ddsl2 restored SHA-256:
+    038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Protocol89 scan of NEW v6.45 wrapper/raster modules:
+  malloc/calloc/realloc/free : 0
+  float/double               : 0
+  long long/int64_t/uint64_t : 0
+  C89 pedantic-errors         : PASS
+
+Important boundaries:
+  - No font binaries are included in the release.
+  - Default font workspace is fixed 2 MiB. Large TTC/CJK collections can require compile-time cap overrides.
+  - OTF/CFF raster is fixed integer scanline raster and does not claim identical AA quality to the TrueType GlyphWifi supersampling path.
+  - WOFF2 compressed input needs the optional Brotli adapter build; Brotli is not a required dependency of the normal engine build.
+  - static shaping support is not a claim of complete HarfBuzz-level shaping for every complex script.
+  - GameMaker sprite-font and MUGEN FNT metadata decoders remain available; their bitmap pages need page/image-provider wiring for universal raster output.
