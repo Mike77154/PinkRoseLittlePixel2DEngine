@@ -1,0 +1,4 @@
+# HBX role: hitboxes / hurtboxes.
+hbx actor 0 0 16 24
+hbx projectile 0 0 8 6
+hbx enemy 0 0 16 16

@@ -1,0 +1,3 @@
+# Should fail with --renpy-subset: Function(...) depends on Python callbacks.
+screen bad_action:
+    textbutton "Buy" action Function(buy_item)

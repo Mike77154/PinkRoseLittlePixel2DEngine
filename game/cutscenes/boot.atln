@@ -1,0 +1,4 @@
+# ATL-N role: boot/cutscene stub.
+scene boot
+  say system "bare runner online"
+end

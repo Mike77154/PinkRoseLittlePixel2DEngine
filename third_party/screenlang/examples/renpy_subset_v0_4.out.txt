@@ -1,0 +1,125 @@
+ui.screen_begin hud params=player_hp, max_hp, has_weapon, page
+  ui.prop params=player_hp, max_hp, has_weapon, page
+  ui.prop tag=hud
+  ui.prop zorder=100
+  ui.prop modal=False
+  ui.default page="status"
+    ui.prop event="show"
+    ui.prop action=SetScreenVariable("page","status")
+    ui.action on -> SetScreenVariable("page","status")
+ui.dispatch SetScreenVariable argc=2 arg0="page" arg1="status"
+ui.dispatch_status=0
+ui.var page=status
+  ui.begin frame
+    ui.prop xpos=16
+    ui.prop ypos=16
+    ui.prop background="#0008"
+    ui.prop padding=12
+    ui.begin vbox
+      ui.prop spacing=6
+      ui.begin text
+        ui.prop pos_00="HP"
+        ui.prop text="HP"
+        ui.prop size=18
+        ui.prop color="#ffeeee"
+      ui.end text
+      ui.begin text
+        ui.prop pos_00="HP: [player_hp]"
+        ui.prop text="HP: [player_hp]"
+        ui.prop size=16
+        ui.prop color="#ffffff"
+      ui.end text
+      ui.begin bar
+        ui.prop value=player_hp
+        ui.prop range=max_hp
+        ui.prop xsize=220
+        ui.prop released=NullAction()
+        ui.action bar -> NullAction()
+ui.dispatch NullAction argc=0
+ui.dispatch_status=0
+ui.var page=status
+      ui.end bar
+      ui.condition_begin if expr=has_weapon active=1
+        ui.begin text
+          ui.prop pos_00="Armed"
+          ui.prop text="Armed"
+          ui.prop color="#aaffaa"
+        ui.end text
+      ui.condition_end if active=1
+      ui.condition_begin if expr=player_hp < 20 active=1
+        ui.begin text
+          ui.prop pos_00="Danger"
+          ui.prop text="Danger"
+          ui.prop color="#ff4444"
+        ui.end text
+      ui.condition_end if active=1
+      ui.begin textbutton
+        ui.prop pos_00="Inventory"
+        ui.prop text="Inventory"
+        ui.prop action=ShowMenu("inventory")
+        ui.action textbutton -> ShowMenu("inventory")
+ui.dispatch ShowMenu argc=1 arg0="inventory"
+ui.dispatch_status=0
+ui.var page=status
+        ui.prop xsize=180
+      ui.end textbutton
+      ui.begin imagebutton
+        ui.prop auto="gui/menu_%s.png"
+        ui.prop action=ShowMenu("preferences")
+        ui.action imagebutton -> ShowMenu("preferences")
+ui.dispatch ShowMenu argc=1 arg0="preferences"
+ui.dispatch_status=0
+ui.var page=status
+      ui.end imagebutton
+      ui.begin button
+        ui.prop action=Return(page)
+        ui.action button -> Return(page)
+ui.dispatch Return argc=1 arg0=page
+ui.dispatch_status=0
+ui.var page=status
+        ui.begin text
+          ui.prop pos_00="Select"
+          ui.prop text="Select"
+          ui.prop size=16
+        ui.end text
+      ui.end button
+      ui.begin add
+        ui.prop pos_00="gui/portrait.png"
+        ui.prop displayable="gui/portrait.png"
+        ui.prop xpos=240
+        ui.prop ypos=0
+      ui.end add
+      ui.begin null
+        ui.prop width=10
+        ui.prop height=4
+      ui.end null
+    ui.end vbox
+  ui.end frame
+  ui.use inventory_panel
+    ui.prop target=inventory_panel
+    ui.prop id=inv
+    ui.prop as=inv_screen
+ui.screen_end hud
+ui.screen_begin inventory_panel
+  ui.begin frame
+    ui.prop background="#111c"
+    ui.prop padding=8
+    ui.begin hbox
+      ui.prop spacing=4
+      ui.begin text
+        ui.prop pos_00="Bag"
+        ui.prop text="Bag"
+        ui.prop size=16
+      ui.end text
+      ui.begin textbutton
+        ui.prop pos_00="Back"
+        ui.prop text="Back"
+        ui.prop action=Return()
+        ui.action textbutton -> Return()
+ui.dispatch Return argc=0
+ui.dispatch_status=0
+ui.var page=status
+      ui.end textbutton
+    ui.end hbox
+  ui.end frame
+ui.screen_end inventory_panel

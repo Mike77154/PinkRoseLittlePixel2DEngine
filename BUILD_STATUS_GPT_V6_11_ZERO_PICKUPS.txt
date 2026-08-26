@@ -1,0 +1,11 @@
+PinkRoseLittlePixel2DEngine v6.11 ZERO + PICKUPABLES
+- Added Zero as switchable active character.
+- Added Tab character switch with camera following the active character.
+- Added Zero DDSL2 movement/saber controller.
+- Added Zero HBX combat profile.
+- Added health, big health, weapon energy, heart tank and subtank pickupable GFO classes.
+- Added engine-side pickup collision resolver for active player.
+- Added placeholder CC0-style sprites.
+- Updated MMX lab room with Zero and pickup placements.
+- Headless smoke build: PASS.
+- Preview generated: build/PinkRoseLittlePixel2DEngine_preview.ppm and build/PinkRoseLittlePixel2DEngine_preview.png.

@@ -1,0 +1,387 @@
+--- prlp2d_v64_orig_for_diff/prlp2d_v64_full_pkg/src/prlp2d_runner.c	2026-06-09 03:38:22.000000000 +0000
++++ prlp2d_v65_work/prlp2d_v64_full_pkg/src/prlp2d_runner.c	2026-06-09 04:05:11.311739114 +0000
+@@ -988,6 +988,7 @@
+ static int prlp2d_hbx_should_ignore_hit(PRLP2D_App *app, ecs_entity hit_ent, ecs_entity hurt_ent);
+ static void prlp2d_hbx_step(PRLP2D_App *app);
+ static void prlp2d_hbx_debug_draw(PRLP2D_App *app, GR_Context *gr);
++static void prlp2d_formal_projectiles_resolve_collisions(PRLP2D_App *app);
+ static void prlp2d_numsys_init(PRLP2D_App *app);
+ static void prlp2d_numsys_attach_defaults(PRLP2D_App *app, ecs_entity e, const char *type);
+ static void prlp2d_numsys_sync_entity_to_ddsl(PRLP2D_App *app, ecs_entity e);
+@@ -1921,6 +1922,117 @@
+     return dead ? 2 : 1;
+ }
+ 
++
++static int prlp2d_aabb_i_overlaps(int ax, int ay, int aw, int ah, int bx, int by, int bw, int bh)
++{
++    if (aw <= 0 || ah <= 0 || bw <= 0 || bh <= 0) return 0;
++    if (ax + aw <= bx) return 0;
++    if (bx + bw <= ax) return 0;
++    if (ay + ah <= by) return 0;
++    if (by + bh <= ay) return 0;
++    return 1;
++}
++
++static int prlp2d_formal_projectile_hits_entity(PRLP2D_App *app, const PRLP2DUP_ProjectileView *pv, ecs_entity e)
++{
++    PRLP2D_HBX_EntityState *st;
++    PRLP2D_HBX_BoxRec *rec;
++    PRLP2DC_Transform *t;
++    hbx_rect rr;
++    int bi;
++    int x;
++    int y;
++    int w;
++    int h;
++    if (!app || !pv || ecs_entity_is_null(e) || !ecs_entity_valid(&app->ecs, e)) return 0;
++    if ((int)e.index == pv->owner_id) return 0;
++    if (e.index < PRLP2D_MAX_ENTITIES) {
++        st = &app->hbx_state[e.index];
++        if (st->used) {
++            for (bi = 0; bi < PRLP2D_HBX_BOXES_PER_ENTITY; ++bi) {
++                rec = &st->boxes[bi];
++                if (!rec->used || !rec->enabled || rec->handle == HBX_INVALID_HANDLE) continue;
++                if (rec->role != HBX_ROLE_HURT) continue;
++                if (!hbx_box_get_world_rect(&app->hbx, rec->handle, &rr)) continue;
++                x = hbx_fix_to_int_floor(rr.min_x);
++                y = hbx_fix_to_int_floor(rr.min_y);
++                w = hbx_fix_to_int_floor(rr.max_x) - x;
++                h = hbx_fix_to_int_floor(rr.max_y) - y;
++                if (prlp2d_aabb_i_overlaps(pv->x, pv->y, pv->w, pv->h, x, y, w, h)) return 1;
++            }
++        }
++    }
++    t = ECS_GET_AS(PRLP2DC_Transform, &app->ecs, e, PRLP2D_COMP_TRANSFORM);
++    if (!t) return 0;
++    return prlp2d_aabb_i_overlaps(pv->x, pv->y, pv->w, pv->h, t->x, t->y, t->w, t->h);
++}
++
++static int prlp2d_formal_projectile_hits_solid(PRLP2D_App *app, const PRLP2DUP_ProjectileView *pv)
++{
++    ecs_view view;
++    ecs_entity e;
++    PRLP2DC_Transform *t;
++    PRLP2DC_Physics *ph;
++    PRLP2DC_Health *hp;
++    if (!app || !pv) return 0;
++    ecs_view_init(&view, &app->ecs, ECS_BIT(PRLP2D_COMP_TRANSFORM) | ECS_BIT(PRLP2D_COMP_PHYSICS), 0u);
++    for (;;) {
++        e = ecs_view_next(&view);
++        if (ecs_entity_is_null(e)) break;
++        if ((int)e.index == pv->owner_id) continue;
++        t = ECS_GET_AS(PRLP2DC_Transform, &app->ecs, e, PRLP2D_COMP_TRANSFORM);
++        ph = ECS_GET_AS(PRLP2DC_Physics, &app->ecs, e, PRLP2D_COMP_PHYSICS);
++        hp = ECS_GET_AS(PRLP2DC_Health, &app->ecs, e, PRLP2D_COMP_HEALTH);
++        if (hp != 0) continue;
++        if (!t || !ph || !ph->solid) continue;
++        if (prlp2d_aabb_i_overlaps(pv->x, pv->y, pv->w, pv->h, t->x, t->y, t->w, t->h)) return 1;
++    }
++    return 0;
++}
++
++static void prlp2d_formal_projectiles_resolve_collisions(PRLP2D_App *app)
++{
++    int count;
++    int i;
++    ecs_view view;
++    ecs_entity e;
++    PRLP2DC_Health *hp;
++    PRLP2DUP_ProjectileView pv;
++    ecs_entity attacker;
++    if (!app) return;
++    count = prlp2d_upgrade_pack_projectile_count();
++    for (i = count - 1; i >= 0; --i) {
++        if (!prlp2d_upgrade_pack_projectile_view(i, &pv)) continue;
++        if (prlp2d_formal_projectile_hits_solid(app, &pv)) {
++            prlp2d_upgrade_pack_release_projectile(pv.id);
++            flagstore_set_int(&app->flags, "projectile.pbb2d.last_world_hit", (long)pv.id);
++            continue;
++        }
++        ecs_view_init(&view, &app->ecs, ECS_BIT(PRLP2D_COMP_HEALTH), 0u);
++        for (;;) {
++            e = ecs_view_next(&view);
++            if (ecs_entity_is_null(e)) break;
++            hp = ECS_GET_AS(PRLP2DC_Health, &app->ecs, e, PRLP2D_COMP_HEALTH);
++            if (!hp || hp->hp <= 0) continue;
++            if (!prlp2d_formal_projectile_hits_entity(app, &pv, e)) continue;
++            attacker = ecs_entity_null();
++            if (pv.owner_id >= 0 && pv.owner_id < PRLP2D_MAX_ENTITIES) {
++                attacker.index = (ecs_u16)pv.owner_id;
++                attacker.generation = app->ecs.generations[attacker.index];
++                if (!ecs_entity_valid(&app->ecs, attacker)) attacker = ecs_entity_null();
++            }
++            (void)prlp2d_entity_apply_damage(app, e, pv.damage > 0 ? pv.damage : 1, attacker);
++            app->projectile_hit_count++;
++            flagstore_set_int(&app->flags, "projectile.hit_count", (long)app->projectile_hit_count);
++            flagstore_set_int(&app->flags, "projectile.last_victim", (long)e.index);
++            flagstore_set_int(&app->flags, "projectile.last_damage", (long)(pv.damage > 0 ? pv.damage : 1));
++            flagstore_set_int(&app->flags, "projectile.pbb2d.last_object_hit", (long)pv.id);
++            prlp2d_upgrade_pack_release_projectile(pv.id);
++            break;
++        }
++    }
++}
++
+ static void prlp2d_enforce_life_rules(PRLP2D_App *app)
+ {
+     ecs_view view;
+@@ -4513,9 +4625,7 @@
+ static ecs_entity prlp2d_spawn_projectile_from_self(PRLP2D_App *app, const char *val)
+ {
+     ecs_entity self;
+-    ecs_entity e;
+     PRLP2DC_Transform *st;
+-    PRLP2DC_Transform *pt;
+     char ptype[64];
+     int speed;
+     int dir;
+@@ -4523,7 +4633,7 @@
+     int life;
+     int ox;
+     int oy;
+-    char nm[PRLP2D_NAME_MAX];
++    int pbb_id;
+     if (!app) return ecs_entity_null();
+     self = prlp2d_ddsl_target_entity(app);
+     if (ecs_entity_is_null(self)) return ecs_entity_null();
+@@ -4541,53 +4651,16 @@
+         n = sscanf(val, "%63s %d %d %d %d %d %d", ptype, &speed, &dir, &damage, &life, &ox, &oy);
+         if (n == 1) { speed = 6; dir = st->direction; damage = 12; life = 90; ox = 16; oy = 0; }
+     }
+-    prlp2d_make_entity_auto_name(nm, sizeof(nm), ptype, app->frame);
+-    e = prlp2d_spawn_object(app, "projectile", nm, st->x + ox, st->y + oy);
+-    if (ecs_entity_is_null(e)) return e;
+-    {
+-        PRLP2DC_Render *pr;
+-        pr = ECS_GET_AS(PRLP2DC_Render, &app->ecs, e, PRLP2D_COMP_RENDER);
+-        if (pr) pr->visible = 0; /* Formal projectile is drawn by ProjectBoltBullet; ECS entity is a collision proxy only. */
+-    }
+-    {
+-        int pbb_id;
+-        char b[64];
+-        pbb_id = prlp2d_upgrade_pack_fire_projectile((int)self.index, 2, st->x + ox, st->y + oy, speed, dir, damage, life);
+-        if (pbb_id > 0) {
+-            PRLP2D_SNPRINTF(b, sizeof(b), "%d", pbb_id);
+-            b[sizeof(b) - 1u] = '\0';
+-            prlp2d_entity_var_set(app, e, "pbb2d_id", b);
+-            flagstore_set_int(&app->flags, "projectile.pbb2d.last_id", (long)pbb_id);
+-            flagstore_set_int(&app->flags, "projectile.pbb2d.enabled", 1L);
+-        }
+-    }
+-    pt = ECS_GET_AS(PRLP2DC_Transform, &app->ecs, e, PRLP2D_COMP_TRANSFORM);
+-    if (pt) {
+-        prlp2d_motion_set_speed_dir(pt, (long)speed * (long)PRLP2D_MOTION_ONE, dir);
+-        pt->direction = dir;
+-        pt->image_angle = dir;
+-        pt->phys2d_enabled = 0;
++    pbb_id = prlp2d_upgrade_pack_fire_projectile((int)self.index, 2, st->x + ox, st->y + oy, speed, dir, damage, life);
++    if (pbb_id > 0) {
++        app->projectile_spawn_count++;
++        flagstore_set_int(&app->flags, "projectile.spawn_count", (long)app->projectile_spawn_count);
++        flagstore_set_int(&app->flags, "projectile.last_owner", (long)self.index);
++        flagstore_set_int(&app->flags, "projectile.pbb2d.last_id", (long)pbb_id);
++        flagstore_set_int(&app->flags, "projectile.pbb2d.enabled", 1L);
+     }
+-    prlp2d_entity_var_set(app, e, "life", "90");
+-    {
+-        char b[64];
+-        PRLP2DC_Name *owner_name;
+-        PRLP2D_SNPRINTF(b, sizeof(b), "%d", life); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "life", b);
+-        PRLP2D_SNPRINTF(b, sizeof(b), "%d", damage); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "damage", b);
+-        PRLP2D_SNPRINTF(b, sizeof(b), "%d", (int)self.index); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "owner_index", b);
+-        PRLP2D_SNPRINTF(b, sizeof(b), "%d", (int)self.generation); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "owner_generation", b);
+-        owner_name = ECS_GET_AS(PRLP2DC_Name, &app->ecs, self, PRLP2D_COMP_NAME);
+-        if (owner_name) {
+-            prlp2d_entity_var_set(app, e, "owner_name", owner_name->name);
+-            prlp2d_entity_var_set(app, e, "owner_type", owner_name->type);
+-        }
+-    }
+-    app->projectile_spawn_count++;
+-    flagstore_set_int(&app->flags, "projectile.spawn_count", (long)app->projectile_spawn_count);
+-    flagstore_set_int(&app->flags, "projectile.last_owner", (long)self.index);
+-    ns_set(&app->numsys, (ns_owner)e.index, "damage", NS_FX_FROM_INT(damage));
+-    prlp2d_hbx_apply_box_meta(app, e, "bullet", "damage", damage, 0, 0);
+-    return e;
++    (void)ptype;
++    return ecs_entity_null();
+ }
+ 
+ static int prlp2d_api_call_from_string(PRLP2D_App *app, const char *key, const char *val)
+@@ -4729,6 +4802,24 @@
+         app->debug_draw = prlp2d_parse_boolish(val);
+         return 1;
+     }
++    if (prlp2d_streq(key, "toggle_hitbox_debug") || prlp2d_streq(key, "toggle_hitboxes") || prlp2d_streq(key, "toggle_hbx_debug")) {
++        app->debug_draw = app->debug_draw ? 0 : 1;
++        flagstore_set_int(&app->flags, "debug.hitboxes", (long)app->debug_draw);
++        prlp2d_ddsl_store_num_i(app, "debug_hitboxes", (long)app->debug_draw);
++        return 1;
++    }
++    if (prlp2d_streq(key, "vision_debug") || prlp2d_streq(key, "draw_vision")) {
++        prlp2d_upgrade_pack_set_vision_debug(prlp2d_parse_boolish(val));
++        return 1;
++    }
++    if (prlp2d_streq(key, "toggle_vision_debug") || prlp2d_streq(key, "toggle_vision")) {
++        int v;
++        v = prlp2d_upgrade_pack_get_vision_debug() ? 0 : 1;
++        prlp2d_upgrade_pack_set_vision_debug(v);
++        flagstore_set_int(&app->flags, "debug.vision", (long)v);
++        prlp2d_ddsl_store_num_i(app, "debug_vision", (long)v);
++        return 1;
++    }
+     if (prlp2d_streq(key, "load_physics") || prlp2d_streq(key, "physics") || prlp2d_streq(key, "gravscript")) {
+         return prlp2d_load_gravscript(app, val);
+     }
+@@ -6854,6 +6945,7 @@
+     prlp2d_hadron_diagnostics(app);
+     prlp2d_sync_upgrade_pack_actor_poses(app);
+     prlp2d_upgrade_pack_tick(app->frame);
++    prlp2d_formal_projectiles_resolve_collisions(app);
+     app->frame += 1UL;
+ }
+ 
+--- prlp2d_v64_orig_for_diff/prlp2d_v64_full_pkg/src/prlp2d_upgrade_pack_bridge.h	2026-06-09 03:38:22.000000000 +0000
++++ prlp2d_v65_work/prlp2d_v64_full_pkg/src/prlp2d_upgrade_pack_bridge.h	2026-06-09 04:01:23.746029846 +0000
+@@ -32,6 +32,16 @@
+ int prlp2d_upgrade_pack_vision_detected(void);
+ int prlp2d_upgrade_pack_vision_suspicion(void);
+ int prlp2d_upgrade_pack_fire_projectile(int owner_id, int type_id, int x, int y, int speed, int direction_deg, int damage, int life);
++
++typedef struct PRLP2DUP_ProjectileViewTag {
++    int id; int owner_id; int type_id; int x; int y; int w; int h; int damage;
++} PRLP2DUP_ProjectileView;
++
++int prlp2d_upgrade_pack_projectile_count(void);
++int prlp2d_upgrade_pack_projectile_view(int active_index, PRLP2DUP_ProjectileView *out_view);
++void prlp2d_upgrade_pack_release_projectile(int projectile_id);
++void prlp2d_upgrade_pack_set_vision_debug(int enabled);
++int prlp2d_upgrade_pack_get_vision_debug(void);
+ void prlp2d_upgrade_pack_tick(unsigned long frame);
+ void prlp2d_upgrade_pack_render(const PRLP2DUP_DrawApi *draw);
+ void prlp2d_upgrade_pack_shutdown(void);
+--- prlp2d_v64_orig_for_diff/prlp2d_v64_full_pkg/src/prlp2d_upgrade_pack_bridge.c	2026-06-09 03:38:22.000000000 +0000
++++ prlp2d_v65_work/prlp2d_v64_full_pkg/src/prlp2d_upgrade_pack_bridge.c	2026-06-09 04:04:29.813686191 +0000
+@@ -87,6 +87,7 @@
+     int in_cancel_press;
+     int game_projectile_spawned;
+     int game_projectile_last_id;
++    int vision_debug_enabled;
+ 
+     int player_x;
+     int player_y;
+@@ -238,6 +239,7 @@
+     prlp2dup_set_int("upgrade_pack.vision.detected", (long)prlp2dup_state.vision_query.detected);
+     prlp2dup_set_int("upgrade_pack.vision.best_target", (long)prlp2dup_state.vision_query.best_target_id);
+     prlp2dup_set_int("upgrade_pack.vision.suspicion", (long)gv2d_fx_to_int(prlp2dup_state.vision_memory.suspicion));
++    prlp2dup_set_int("upgrade_pack.vision.debug", (long)prlp2dup_state.vision_debug_enabled);
+     prlp2dup_set_int("upgrade_pack.vision.zombie_x", (long)prlp2dup_state.zombie_x);
+     prlp2dup_set_int("upgrade_pack.vision.zombie_y", (long)prlp2dup_state.zombie_y);
+     prlp2dup_set_int("upgrade_pack.vision.player_x", (long)prlp2dup_state.player_x);
+@@ -648,6 +650,7 @@
+                            2UL);
+     }
+     prlp2dup_state.ok_gv2d = (prlp2dup_state.vision_query.candidates >= 0) ? 1 : 0;
++    prlp2dup_state.vision_debug_enabled = 0;
+ }
+ 
+ void prlp2d_upgrade_pack_init(const PRLP2DUP_Host *host)
+@@ -818,6 +821,53 @@
+     if (out_y) *out_y = PBB2D_FP_ONE;
+ }
+ 
++
++int prlp2d_upgrade_pack_projectile_count(void)
++{
++    if (!prlp2dup_state.initialized) return 0;
++    return pbb2d_count_active(&prlp2dup_state.projectile_core);
++}
++
++int prlp2d_upgrade_pack_projectile_view(int active_index, PRLP2DUP_ProjectileView *out_view)
++{
++    const PBB2D_Projectile *p;
++    if (!prlp2dup_state.initialized || out_view == 0 || active_index < 0) return 0;
++    p = pbb2d_get_active_const(&prlp2dup_state.projectile_core, active_index);
++    if (p == 0 || !p->active) return 0;
++    out_view->id = p->id;
++    out_view->owner_id = p->owner_id;
++    out_view->type_id = p->type_id;
++    out_view->w = PBB2D_FP_TO_INT(p->w);
++    out_view->h = PBB2D_FP_TO_INT(p->h);
++    if (out_view->w <= 0) out_view->w = 4;
++    if (out_view->h <= 0) out_view->h = 4;
++    /* PBB2D stores projectile x/y as its center; the engine collision API uses AABB top-left. */
++    out_view->x = PBB2D_FP_TO_INT(p->x - (p->w / 2));
++    out_view->y = PBB2D_FP_TO_INT(p->y - (p->h / 2));
++    out_view->damage = p->damage;
++    return 1;
++}
++
++void prlp2d_upgrade_pack_release_projectile(int projectile_id)
++{
++    if (!prlp2dup_state.initialized || projectile_id <= 0) return;
++    pbb2d_release_by_id(&prlp2dup_state.projectile_core, projectile_id, PBB2D_RELEASE_OBJECT);
++    prlp2dup_publish_runtime_flags();
++}
++
++void prlp2d_upgrade_pack_set_vision_debug(int enabled)
++{
++    if (!prlp2dup_state.initialized) return;
++    prlp2dup_state.vision_debug_enabled = enabled ? 1 : 0;
++    prlp2dup_set_int("upgrade_pack.vision.debug", (long)prlp2dup_state.vision_debug_enabled);
++}
++
++int prlp2d_upgrade_pack_get_vision_debug(void)
++{
++    if (!prlp2dup_state.initialized) return 0;
++    return prlp2dup_state.vision_debug_enabled;
++}
++
+ void prlp2d_upgrade_pack_input(int pause_open, int up_press, int down_press, int left_press, int right_press, int accept_press, int cancel_press)
+ {
+     if (!prlp2dup_state.initialized) return;
+@@ -1059,12 +1109,12 @@
+         int y;
+         int w;
+         int h;
+-        x = PBB2D_FP_TO_INT(items[i].x);
+-        y = PBB2D_FP_TO_INT(items[i].y);
+         w = PBB2D_FP_TO_INT(items[i].w);
+         h = PBB2D_FP_TO_INT(items[i].h);
+         if (w <= 0) w = 4;
+         if (h <= 0) h = 4;
++        x = PBB2D_FP_TO_INT(items[i].x - (items[i].w / 2));
++        y = PBB2D_FP_TO_INT(items[i].y - (items[i].h / 2));
+         if (draw->draw_rect != 0) draw->draw_rect(draw->user, x, y, w, h, 0x77FFAAUL);
+         if (draw->draw_frame != 0) draw->draw_frame(draw->user, x - 1, y - 1, w + 2, h + 2, 0xFF7AD9UL);
+     }
+@@ -1122,7 +1172,7 @@
+     gs89_render(&prlp2dup_state.screen, &renderer);
+     prlp2dup_render_items(draw);
+     prlp2dup_render_projectiles(draw);
+-    prlp2dup_render_vision_debug(draw);
++    if (prlp2dup_state.vision_debug_enabled) prlp2dup_render_vision_debug(draw);
+     if (prlp2dup_state.pause_open) prlp2dup_render_menu(draw);
+ }
+ 
+--- prlp2d_v64_orig_for_diff/prlp2d_v64_full_pkg/game/mechanics.ddsl2	2026-06-07 02:49:09.000000000 +0000
++++ prlp2d_v65_work/prlp2d_v64_full_pkg/game/mechanics.ddsl2	2026-06-09 04:01:23.752577421 +0000
+@@ -14,7 +14,7 @@
+ visual_smooth = 1
+ camera_pixel_snap = 1
+ camera_follow_visual = 0
+-debug_draw = "1"
++debug_draw = "0"
+ load_physics = "physics/default.grav"
+ 
+ solid = "wall_top 0 0 640 16"
+--- prlp2d_v64_orig_for_diff/prlp2d_v64_full_pkg/game/scripts/player_control.ddsl2	2026-06-09 03:39:12.000000000 +0000
++++ prlp2d_v65_work/prlp2d_v64_full_pkg/game/scripts/player_control.ddsl2	2026-06-09 04:01:23.751765309 +0000
+@@ -16,3 +16,7 @@
+ # E is reserved for pickups/interact; Q keeps the parry test.
+ if key.press parrykey and cooldown_ready.parry then parry_frames = 8, hitbox_enable = "parry 1 8", cooldown_frames = "parry 30", timer_frames = "parry_off 8"
+ if timer_done.parry_off then hitbox_enable = "parry 0", timer_clear = "parry_off"
++
++# Debug toggles are intentionally authored in DDSL2.
++if key.press i then toggle_vision_debug = 1
++if key.press p then toggle_hitbox_debug = 1

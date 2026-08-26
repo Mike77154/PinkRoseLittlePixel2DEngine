@@ -1,0 +1,19 @@
+PinkRoseLittlePixel2DEngine v6.27 GRAPHS FEMMES TEXT OVERLAY
+
+Status: integrated and smoke-tested.
+
+Added third_party/graphs_femmes as backend-agnostic C89 text overlay runtime.
+Wired graph_femme_text_overlay.c into sources_common.txt and include path into includes_common.txt.
+Runner now initializes TextOverlayRuntime/TextOverlayConfig/TextOverlayBackend.
+Render path draws a tiny built-in 5x7 diagnostic overlay through Graphs Femmes:
+- engine/version tag
+- HP / max HP
+- shots spawned
+- pickups taken
+- DDSL2/FPI rule counts
+
+Notes:
+- No malloc introduced.
+- No libm dependency introduced by Graphs Femmes.
+- Text backend is intentionally primitive framebuffer rectangles for headless preview/debug.
+- The overlay lib is now ready to be reused by HUD/BVH/LUMI/menu debug text later.

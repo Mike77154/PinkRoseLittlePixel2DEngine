@@ -1,0 +1,33 @@
+[preset lock_policy]
+locked=true
+message_locked="Access denied"
+
+use:
+if locked:
+@deny
+(sfx "locked")
+(text message_locked)
+
+[preset cinematic_transition]
+video="doors/default_gate.avi"
+
+use:
+if not locked:
+!unlock
+!play_anim open
+!open
+@fade_out
+(video video)
+(room to)
+@load
+@fade_in
+
+[gate re_gate]
+use_preset="lock_policy, cinematic_transition"
+to="east_hall"
+locked=false
+video="doors/wood_ornate_01.avi"
+
+use:
+if not open():
+@allow

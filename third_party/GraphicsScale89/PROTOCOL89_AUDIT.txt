@@ -1,0 +1,7 @@
+GraphicsScale89 v0.1.0
+- strict C89
+- no malloc/calloc/realloc/free
+- no float/double
+- no long long or explicit 64-bit integer types
+- no renderer or filesystem dependency
+- Q16 / integer-only visual scaling

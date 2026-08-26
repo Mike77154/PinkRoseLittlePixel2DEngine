@@ -1,0 +1,4 @@
+# TLPTL role: door rules. GateCore can actuate this later.
+door test_door
+  when player_near and press UP then open
+end

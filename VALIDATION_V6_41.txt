@@ -1,0 +1,76 @@
+PinkRoseLittlePixel2DEngine v6.41 VALIDATION
+==========================
+
+C89 protocol — new modules
+--------------------------
+prlp2d_present_switch89.c : PASS -std=c89 -pedantic-errors -Wall -Wextra -Werror
+prlp2d_camera_follow89.c  : PASS -std=c89 -pedantic-errors -Wall -Wextra -Werror
+
+Forbidden-token scan over new C/H:
+malloc/calloc/realloc/free : 0
+float/double               : 0
+long long                  : 0
+int64_t/uint64_t           : 0
+
+Targeted unit tests
+-------------------
+present_switch PASS desired=opengl render=320x180
+camera_follow PASS cam=68,22 viewport=320x180
+
+Targeted ASan + UBSan
+---------------------
+presentation selector/config : PASS
+camera script/follow          : PASS
+
+Hot reload proof (headless selector)
+------------------------------------
+Engine was started with PresentationProvider=gdi.
+GeneralConfig.cfg was changed to PresentationProvider=opengl while the same process was running.
+Final state:
+presentation: active=memory desired=opengl hotreload=1 switches=0 reload_checks=13
+PASS: desired provider changed without restart.
+
+On Linux, `memory` is intentionally the only active presentation backend. This proves the live config/selector route, not an actual Win32 GDI->OpenGL transition.
+
+Full engine 240 frames
+----------------------
+projectiles=9
+hits=0
+pickups=1
+gx2d_writes=1394
+ddsl_emits=914
+fluidum=15/15
+camera=320x180
+scene=640x360
+cam=88,178
+sprite_tiling.draws_last_frame=114
+presentation.active=memory
+presentation.desired=gdi
+presentation.hotreload=1
+
+Full engine 1000 frames
+-----------------------
+projectiles=9
+hits=0
+pickups=1
+gx2d_writes=4434
+ddsl_emits=2434
+fluidum=15/15
+camera=320x180
+scene=640x360
+cam=88,178
+sprite_tiling.draws_last_frame=114
+presentation.reload_checks=33
+
+Tutorial preservation
+---------------------
+game/scripts/actor_motion.ddsl2
+SHA-256: 038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Known inherited build debt
+---------------------------
+The Nakama camera DSL vendor still lacks nkd_build.h in the inherited package. The build scripts skip the same affected Nakama sources as earlier revisions. v6.41 does not delete or fabricate that vendor content.
+
+Win32 limitation
+----------------
+No MinGW cross-toolchain or Win32 runtime is installed in this Linux environment. The GDI/DirectX9/OpenGL code paths and Win32 link scripts were prepared but could not be compiled/executed here.

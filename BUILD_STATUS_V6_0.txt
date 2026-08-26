@@ -1,0 +1,23 @@
+PinkRoseLittlePixel2DEngine V6.0 NUMSYS + Scriptable Projectile
+
+Status:
+- Linux/headless smoke build: PASS in sandbox.
+- Win32/MSYS2 scripts preserved from previous versions.
+- No existing third_party library removed.
+
+Added:
+- third_party/numsys
+- NS_World in PRLP2D_App
+- NUMSYS packs/templates for player/enemy/projectile
+- DDSL2 NUMSYS commands: num_attach, num_set, num_add, num_sub, num_min, num_max, num_reset
+- GFO NUMSYS commands with same basic semantics
+- HBX damage now subtracts NUMSYS health first, then syncs ECS health/HUD
+- HUD bind lookup checks NUMSYS before legacy ECS health
+- Scriptable projectile demo:
+  - game/objects/projectile.gfo
+  - game/scripts/projectile_step.ddsl2
+  - game/combat/projectile.hbx
+  - player F/busterkey spawns projectile through shoot_projectile command
+
+Smoke command used:
+./build_linux_smoke.sh

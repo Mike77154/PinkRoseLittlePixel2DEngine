@@ -1,0 +1,44 @@
+PinkRoseLittlePixel2DEngine v6.30 FLUIDUM INTEGRATED
+==================================
+
+NORMAL FULL BUILD: PASS
+  C89 -Wall -Wextra; no warnings observed.
+
+240 FRAMES: PASS
+  projectiles=9 hits=0 pickups=1
+  rpyl=1 ddsl2=1 fpi=1
+  gx2d_writes=1394 ddsl_emits=914 ddsl_rules=26
+  fluidum ready=1 services=15/15 thing_identity=isolated
+
+6000 FRAMES: PASS
+  projectiles=9 hits=0 pickups=1
+  fpi_ticks=429 gkin_queries=18000 gkin_fallback=0
+  gx2d_writes=24434 ddsl_emits=12434 ddsl_rules=26
+  fluidum ready=1 services=15/15 thing_identity=isolated
+
+FULL ENGINE ASAN + UBSAN @ 6000 FRAMES: PASS
+  tools/validate_v630_sanitizers.sh
+  status=0
+  no AddressSanitizer diagnostics
+  no UndefinedBehaviorSanitizer diagnostics
+  no LeakSanitizer diagnostics
+
+STRICT VENDOR TESTS: PASS
+  actor_system89
+  equipment_system89
+  invariantSpecialoperations_89 core + DDSL2 + flags adapters
+  class_manager89 regular + external-instance/bound tests
+  geder_truth_gate_pipeline
+  condor_evact89
+  pbb_item_system_c89
+  var_manager89 + var_dsl89 + var_runtime89
+  thing_system89 integrity/isolation
+  conf_total INI/YAML/TOML
+  gfaction89 strict demos
+  cycler89 strict library build
+  prlp2d_fluidum_services glue strict C89
+  prlp2d_gbar89_fusion glue strict C89
+
+WIN32 NOTE
+  Win32 build scripts are wired, including CM89 external-instance mode, but a
+  MinGW cross compiler was not installed in this Linux validation environment.

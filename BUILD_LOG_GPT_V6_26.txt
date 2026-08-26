@@ -1,0 +1,6 @@
+CC src/prlp2d_runner.c
+LD build/PinkRoseLittlePixel2DEngine_headless
+PinkRoseLittlePixel2DEngine v6.26 DDSL2 BUSTER RELEASE FIX headless/profiler OK
+frames=240 seconds=0.240000 fps=1000.00 ms_frame=1.0000 rss_kb=14328
+projectiles=9 hits=0 pickups=1 preview=build/PinkRoseLittlePixel2DEngine_preview.ppm
+official: rpyl=1 ddsl2=1 fpi=1 fpi_ticks=18 gkin_queries=720 gkin_fallback=0 gx2d_writes=1394 ddsl_emits=914 ddsl_rules=26 ddsl_src=1651 keyoralias_generic=1

@@ -1,0 +1,75 @@
+PinkRoseLittlePixel2DEngine v6.31 CPC WALL MODULE
+Validation date: 2026-08-18
+
+CpCwallslideandjump89 vendor
+----------------------------
+Strict module build:
+  gcc -std=c89 -pedantic -Wall -Wextra -Werror
+  PASS
+
+Module behavior test:
+  CpCwallslideandjump89: PASS
+
+Module sanitizer test:
+  AddressSanitizer + UndefinedBehaviorSanitizer
+  PASS
+
+Forbidden-core scan of module include/src:
+  malloc/calloc/realloc/free: none
+  float/double: none
+  libm dependency: none
+
+Engine integration
+------------------
+The module source is present in sources_common.txt and its include directory is
+present in includes_common.txt.
+
+Link proof from the clean Linux headless executable:
+  cpcwsj89_apply_wallslide: linked
+  cpcwsj89_apply_walljump: linked
+  cpcwsj89_step: linked
+
+No call site or registration exists in src/ or game/. The stock DDSL2 demo does
+not invoke the vendor.
+
+DDSL2 tutorial preservation
+---------------------------
+game/scripts/actor_motion.ddsl2 SHA-256 before integration:
+  038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+game/scripts/actor_motion.ddsl2 SHA-256 after integration:
+  038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Result: byte-identical. The example remains the didactic MMX wallslide +
+walljump construction.
+
+Clean full engine build
+-----------------------
+PASS, no compiler warnings observed.
+
+240-frame smoke:
+  projectiles=9
+  hits=0
+  pickups=1
+  gx2d_writes=1394
+  ddsl_emits=914
+  Fluidum services=15/15
+
+6000-frame stress:
+  projectiles=9
+  hits=0
+  pickups=1
+  gx2d_writes=24434
+  ddsl_emits=12434
+  Fluidum services=15/15
+
+Full-engine ASan + UBSan, 6000 frames:
+  PASS
+  no sanitizer diagnostics
+  no leak diagnostics
+
+Platform note
+-------------
+Linux/headless validation was executed here. The Win32 build path consumes the
+same sources_common.txt/includes_common.txt lists, but a MinGW Win32 runtime was
+not executed in this environment.

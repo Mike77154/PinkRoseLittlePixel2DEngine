@@ -1,0 +1,17 @@
+PinkRoseLittlePixel2DEngine V5.4 Movement Authority Fix
+
+Status:
+- Linux/headless smoke build: PASS
+- Win32/MSYS2 scripts preserved from V5.3
+- giffy_phys2d and gravscript remain vendored
+
+Main fix:
+- Phys2D is velocity smoother only.
+- world2d is authoritative for position and collision.
+- player Phys2D setup moved from Step DDSL2 to player.gfo Create.
+- blocked collision axes clear Phys2D velocity/target velocity.
+
+Build:
+./build_linux_smoke.sh
+./build_msys2_mingw32.sh
+cmd //c build_win32_mingw32.bat

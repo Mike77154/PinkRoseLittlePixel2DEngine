@@ -1,0 +1,36 @@
+============================================================
+room: /mnt/data/sample_project_strict/rooms/rm_good/rm_good.yy
+instances parsed/visual-order-count: 2 / 2
+creation-order style emitted: instanceCreationOrder
+creation-order entries in source yy: 2
+stale source order entries dropped while repairing: 0
+inheritCreationOrder in source: false
+room creationCodeFile: ${project_dir}/rooms/rm_good/RoomCreationCode.gml
+room creationCodeFile resolved exists: yes
+room inheritCode: false
+room path used in instanceCreationOrder objects: rooms/rm_good/rm_good.yy
+
+creation order after sync:
+  1. inst_controller
+  2. inst_enemy
+
+instance metadata audit (heuristic):
+- inst_controller
+  visual-index: 0
+  raw-id: <missing>
+  creation-meta: present
+  creationCodeFile: ${project_dir}/rooms/rm_good/InstanceCreationCode_inst_controller.gml
+  creationCodeFile exists: yes
+  pre-meta: none detected
+- inst_enemy
+  visual-index: 1
+  raw-id: <missing>
+  creation-meta: none detected
+  pre-meta: present
+  properties[]: non-empty
+  propertyOverrides[]: non-empty
+
+strict filesystem/meta validation:
+  [warn] instance inst_enemy: non-empty properties/propertyOverrides metadata implies pre-creation state from variable overrides
+
+summary: rooms=1 instances=2 files=2 warnings=1 errors=0 missing=0 unreadable=0 binary_like=0

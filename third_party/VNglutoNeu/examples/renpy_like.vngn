@@ -1,0 +1,24 @@
+script "renpy-like"
+define e = "Eileen"
+default seen_shadow = 0
+
+label start:
+scene "street_night" with "dissolve"
+show "eileen_happy" at left
+say "Eileen" "Esto huele a Ren'Py, pero cayó al canon."
+if seen_shadow == 0:
+    narrate "Todavía no aparece la sombra."
+endif
+menu:
+option "Seguir" -> route_a
+option "Volver" -> route_b
+endmenu
+
+label route_a:
+centered "Ruta A"
+end
+
+label route_b:
+window_hide
+narrate "Ruta B"
+end

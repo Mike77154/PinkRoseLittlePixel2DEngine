@@ -1,0 +1,36 @@
+# Mapa de módulos
+
+- `common`: agregador base del núcleo.
+- `config`: límites fijos y constantes de compilación.
+- `util`: comparación de cadenas y helpers mínimos.
+- `span`: rangos de texto para diagnóstico.
+- `error`: estructura de error y formateo fijo.
+- `io`: lectura/escritura por buffer fijo.
+- `stream`: lector lineal de memoria.
+- `arena`: arena externa de memoria.
+- `alloc`: fachada de arena, sin heap dinámico.
+- `types`: tipos base y códigos GK_OK/GK_ERROR.
+- `value`: valores enteros/string/bool/ident.
+- `token`: tokens del lenguaje.
+- `lexer`: scanner TLPTL.
+- `parser`: parser a AST.
+- `ast`: árbol sintáctico.
+- `semantics`: validación semántica inicial.
+- `symtab`: tabla de símbolos fija.
+- `polysym`: tablas de símbolos por dominio.
+- `registry`: fachada del registry runtime.
+- `store`: key/value store fijo.
+- `IR`: representación intermedia.
+- `opcodes`: opcodes de VM.
+- `bytecode`: programa portable `.gkbc`.
+- `VM`: ejecución de eventos.
+- `runtime`: estado runtime y bindings.
+- `builtins`: registro de builtins default.
+- `stdlib`: stdlib default del DSL.
+- `API`: tipos públicos para bindings host.
+- `program`: alias público de programa bytecode.
+- `warper`: punto de transformación/relink de programas.
+- `transpiler`: salida C stub para enganchar backend.
+- `compiler`: pipeline source -> lexer -> parser -> AST -> IR -> bytecode.
+- `CLI`: herramienta de validación/compilación/ejecución.
+- `build`: Makefile y salidas locales.

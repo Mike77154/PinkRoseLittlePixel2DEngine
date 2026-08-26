@@ -1,0 +1,246 @@
+{
+  "consoles": [
+    {
+      "id": "gb",
+      "status": "public-native",
+      "sdk": "GBDK-2020",
+      "sdk_url": "https://gbdk.org/docs/api/",
+      "reason": "Public, documented console SDK with supported-console docs.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_gb_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/gb/gr_backend_gb.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_GB.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/gb/rend_backend_gb.c"
+    },
+    {
+      "id": "nes",
+      "status": "public-native",
+      "sdk": "GBDK-2020",
+      "sdk_url": "https://gbdk.org/docs/api/docs_supported_consoles.html",
+      "reason": "Public SDK docs list NES/Famicom support.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_nes_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/nes/gr_backend_nes.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_NES.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/nes/rend_backend_nes.c"
+    },
+    {
+      "id": "snes",
+      "status": "public-native",
+      "sdk": "PVSnesLib",
+      "sdk_url": "https://alekmaul.github.io/pvsneslib/",
+      "reason": "Public SNES docs include video, backgrounds and sprites.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_snes_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/snes/gr_backend_snes.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_snes.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/snes/rend_backend_snes.c"
+    },
+    {
+      "id": "gba",
+      "status": "public-native",
+      "sdk": "devkitPro / gba-dev",
+      "sdk_url": "https://devkitpro.org/",
+      "reason": "Public Nintendo homebrew toolchain family.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_gba_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/gba/gr_backend_gba.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_GBA.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/gba/rend_backend_gba.c"
+    },
+    {
+      "id": "nds",
+      "status": "public-native",
+      "sdk": "libnds",
+      "sdk_url": "https://libnds.devkitpro.org/",
+      "reason": "Public docs expose 2D engine, backgrounds and sprites.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_NDS_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/nds/gr_backend_nds.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_NDS.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/nds/rend_backend_nds.c"
+    },
+    {
+      "id": "megadrive",
+      "status": "public-native",
+      "sdk": "SGDK",
+      "sdk_url": "https://github.com/Stephane-D/SGDK",
+      "reason": "Free open Sega Mega Drive development kit.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_megadrive_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/megadrive/gr_backend_megadrive.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_megadrive.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/megadrive/rend_backend_megadrive.c"
+    },
+    {
+      "id": "ps1",
+      "status": "public-native",
+      "sdk": "PSn00bSDK",
+      "sdk_url": "https://github.com/lameguy64/psn00bsdk",
+      "reason": "Open-source PS1 SDK with toolchain and hardware abstraction libs.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_psx_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/ps1/gr_backend_psx.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_ps1.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/ps1/rend_backend_ps1.c"
+    },
+    {
+      "id": "saturn",
+      "status": "public-native",
+      "sdk": "Yaul",
+      "sdk_url": "https://github.com/yaul-org/libyaul",
+      "reason": "Open-source Saturn dev kit with examples and docs.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_saturn_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/saturn/gr_backend_saturn.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_saturn.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/saturn/rend_backend_saturn.c"
+    },
+    {
+      "id": "dreamcast",
+      "status": "public-native",
+      "sdk": "KallistiOS",
+      "sdk_url": "https://kos-docs.dreamcast.wiki/",
+      "reason": "Public Dreamcast SDK/OS with framebuffer and video docs.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_dreamcast_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/dreamcast/gr_backend_dreamcast.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_dreamcast.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/dreamcast/rend_backend_dreamcast.c"
+    },
+    {
+      "id": "wii",
+      "status": "public-native",
+      "sdk": "libogc",
+      "sdk_url": "https://github.com/devkitPro/libogc",
+      "reason": "Public GameCube/Wii homebrew C library.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_nintendo_wii.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/wii/gr_backend_wii.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_Wii.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/wii/rend_backend_wii.c"
+    },
+    {
+      "id": "wii_u",
+      "status": "experimental-public",
+      "sdk": "WUT",
+      "sdk_url": "https://wut.devkitpro.org/",
+      "reason": "Public Wii U toolchain, explicitly marked experimental/in-development.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_nWii_U.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/experimental_public/wii_u/gr_backend_wii_u.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_Wii_U.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/experimental_public/wii_u/rend_backend_wii_u.c"
+    },
+    {
+      "id": "gamecube",
+      "status": "public-native",
+      "sdk": "libogc",
+      "sdk_url": "https://github.com/devkitPro/libogc",
+      "reason": "Public GameCube/Wii homebrew C library.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_ngamecube_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/gamecube/gr_backend_gamecube.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_NGameCube.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/gamecube/rend_backend_gamecube.c"
+    },
+    {
+      "id": "ps2",
+      "status": "public-native",
+      "sdk": "PS2SDK + gsKit",
+      "sdk_url": "https://github.com/ps2dev/ps2sdk",
+      "reason": "Open-source PS2 SDK and public GS interface.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_ps2_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/ps2/gr_backend_ps2.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_ps2.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/ps2/rend_backend_ps2.c"
+    },
+    {
+      "id": "psp",
+      "status": "public-native",
+      "sdk": "PSPDEV / PSPSDK",
+      "sdk_url": "https://pspdev.github.io/",
+      "reason": "Open-source PSP SDK with public graphics utility docs.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_psp_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/psp/gr_backend_psp.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_psp.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/psp/rend_backend_psp.c"
+    },
+    {
+      "id": "ps3",
+      "status": "public-native",
+      "sdk": "PSL1GHT",
+      "sdk_url": "https://ps3dev-psl1ght.mintlify.app/",
+      "reason": "Open-source PS3 homebrew SDK with graphics/system libraries.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_ps3_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/ps3/gr_backend_ps3.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_ps3.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/ps3/rend_backend_ps3.c"
+    },
+    {
+      "id": "ps4",
+      "status": "experimental-public",
+      "sdk": "OpenOrbis",
+      "sdk_url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain",
+      "reason": "Public PS4 toolchain exists, but README says headers/stubs may still need updates.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_ps4_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/experimental_public/ps4/gr_backend_ps4.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_ps4.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/experimental_public/ps4/rend_backend_ps4.c"
+    },
+    {
+      "id": "ps5",
+      "status": "gated",
+      "sdk": "PS5 payload sdk",
+      "sdk_url": "https://github.com/ps5-payload-dev/sdk",
+      "reason": "Public payload SDK exists, but it targets exploited consoles/payloads rather than a general native app SDK.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_ps5_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/gated/ps5/gr_backend_ps5.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_ps5.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/gated/ps5/rend_backend_ps5.c"
+    },
+    {
+      "id": "xbox",
+      "status": "public-native",
+      "sdk": "nxdk",
+      "sdk_url": "https://github.com/XboxDev/nxdk",
+      "reason": "Open-source original Xbox SDK with SDL2 support for 2D graphics.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_xbox_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/xbox/gr_backend_xbox.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_xbox.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/xbox/rend_backend_xbox.c"
+    },
+    {
+      "id": "xbox360",
+      "status": "public-native",
+      "sdk": "LibXenon",
+      "sdk_url": "https://free60project.github.io/libxenon/",
+      "reason": "Public bare-metal Xbox 360 homebrew library.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_xbox_360_stub_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/xbox360/gr_backend_xbox360.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_xbox360.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/xbox360/rend_backend_xbox360.c"
+    },
+    {
+      "id": "xbox_one",
+      "status": "gated",
+      "sdk": "Microsoft GDK / GDKX",
+      "sdk_url": "https://learn.microsoft.com/en-us/gaming/gdk/docs/gdk-dev/development-downloads/access-resources?view=gdk-2510",
+      "reason": "Public GDK exists, but console-specific graphics APIs and GDKX access remain under NDA.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_xbox_one_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/gated/xbox_one/gr_backend_xbox_one.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_xbox_one.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/gated/xbox_one/rend_backend_xbox_one.c"
+    },
+    {
+      "id": "xbox_series_s",
+      "status": "gated",
+      "sdk": "Microsoft GDK / GDKX",
+      "sdk_url": "https://learn.microsoft.com/en-us/gaming/gdk/docs/gdk-dev/development-downloads/access-resources?view=gdk-2510",
+      "reason": "Public GDK exists, but console-specific graphics APIs and GDKX access remain under NDA.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_xbox_series_S.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/gated/xbox_series_s/gr_backend_xbox_series_s.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_xbox_series_S.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/gated/xbox_series_s/rend_backend_xbox_series_s.c"
+    },
+    {
+      "id": "n64",
+      "status": "public-native",
+      "sdk": "Libdragon",
+      "sdk_url": "https://libdragon.dev/ref/group__display.html",
+      "reason": "Open-source N64 SDK with public display/framebuffer API docs.",
+      "grapix_wrapper": "grapix/gr-apix/backends/consoles/gr_N64_backend.c",
+      "grapix_canonical": "grapix/gr-apix/backends/consoles/public_native/n64/gr_backend_n64.c",
+      "rendimental_wrapper": "rendimental/rendimental/backends/Console/rend_backend_N64.c",
+      "rendimental_canonical": "rendimental/rendimental/backends/Console/public_native/n64/rend_backend_n64.c"
+    }
+  ]
+}

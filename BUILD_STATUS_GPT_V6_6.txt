@@ -1,0 +1,13 @@
+G2 v6.6 DDSL2/new libs integration
+
+Validated on Linux/headless:
+- bash build_linux_smoke.sh: OK
+- ./build/PinkRoseLittlePixel2DEngine_headless --no-save --test-projectiles --frames 140: OK
+  result: spawned=7 hits=6 owner_ignored=0
+- ./build/PinkRoseLittlePixel2DEngine_headless --no-save --frames 600: OK
+
+Notes:
+- third_party/ddsl2 was replaced with the uploaded fixed-point modular DDSL2.
+- Existing gameplay DDSL scripts were migrated from dotted identifiers to underscore identifiers because the new lexer intentionally rejects dots in identifiers.
+- New libs are vendored intact.
+- Skyhigh Network CPL is vendored intact but not linked into the monolithic source list yet because it exports generic symbols such as lexer_lex/runtime_init that should be isolated before linking.

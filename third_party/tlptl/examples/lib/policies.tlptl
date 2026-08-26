@@ -1,0 +1,19 @@
+[preset cinematic_gate]
+use:
+@trace cinematic_gate enter
+@freeze_player
+@fade_out
+(video video)
+(room to)
+@load
+@fade_in
+@release_player
+
+[preset key_lock_policy]
+message_locked="Access denied"
+
+use:
+if not has(key):
+@deny
+(text message_locked)
+@halt

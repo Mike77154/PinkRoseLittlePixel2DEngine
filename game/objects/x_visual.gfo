@@ -1,0 +1,11 @@
+# Render-only child attached to the player's collision/control box.
+object x_visual
+kind visual
+sprite spr_x_walk
+attach_anchor feet
+inherit_facing 1
+draw_body 0
+w 0
+h 0
+solid 0
+control 0

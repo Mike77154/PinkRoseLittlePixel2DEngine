@@ -1,0 +1,47 @@
+PinkRoseLittlePixel2DEngine v6.36 GAMEMAKER STRIP IMPORT
+
+Changes:
+- AssetRoute89 v0.1.1: detects `_stripN`, registers raw + clean GameMaker aliases.
+- SpriteAsset89 v0.1.2: `sa89_define_gamemaker_strip()` auto-queries decoded dimensions and builds horizontal subimages.
+- prlp2d_sprite_stack_services: automatically selects strip import when the resolved path matches `_stripN`.
+- player.gfo demo: `sprite spr_x_walk`.
+- added supplied MMX strip PNGs under game/assets/sprites/mmx_strips/.
+- runner: `--sprite-audit` validates all GameMaker strip routes through imgcc0.
+
+AUDIT OUTPUT
+gmstrip PASS spr_buster_destroy                 frames=4 frame=40x62
+gmstrip PASS spr_x_dash_stop_shoot              frames=4 frame=53x44
+gmstrip PASS spr_effects_buster_charged         frames=6 frame=56x78
+gmstrip PASS spr_buster_reflect                 frames=5 frame=40x66
+gmstrip PASS slidedust_right                    frames=3 frame=8x8
+gmstrip PASS spr_x_dash_stop                    frames=4 frame=52x45
+gmstrip PASS spr_x_crouch                       frames=2 frame=42x40
+gmstrip PASS spr_weapon_buster                  frames=5 frame=15x8
+gmstrip PASS spr_x_charging_glow                frames=4 frame=64x58
+gmstrip PASS spr_x_jump                         frames=8 frame=34x58
+gmstrip PASS spr_dash_boost_x                   frames=8 frame=40x30
+gmstrip PASS spr_x_dash                         frames=5 frame=60x46
+gmstrip PASS spr_weapon_buster_half_charged     frames=4 frame=27x18
+gmstrip PASS spr_x_wall                         frames=4 frame=34x64
+gmstrip PASS spr_x_stand                        frames=4 frame=35x46
+gmstrip PASS spr_buster_charged_destroy         frames=4 frame=57x88
+gmstrip PASS spr_effect_buster_half_charged     frames=4 frame=24x24
+gmstrip PASS spr_x_hurt_1                       frames=4 frame=35x55
+gmstrip PASS spr_x_walk                         frames=14 frame=49x53
+gmstrip PASS spr_x_walk_shoot                   frames=14 frame=56x52
+gmstrip PASS spr_x_climb                        frames=8 frame=42x59
+gmstrip PASS spr_x_wall_kick                    frames=4 frame=34x64
+gmstrip PASS spr_x_wall_shoot                   frames=4 frame=48x64
+gmstrip PASS spr_dash_dust                      frames=8 frame=54x34
+gmstrip PASS spr_effect_buster                  frames=5 frame=20x26
+gmstrip PASS spr_wall_dust                      frames=8 frame=24x48
+gmstrip PASS spr_dash_boost_zero                frames=7 frame=43x31
+gmstrip PASS spr_x_charging_orbs                frames=9 frame=90x90
+gmstrip PASS spr_x_climb_getup                  frames=3 frame=34x64
+gmstrip PASS spr_x_hurt_2                       frames=5 frame=46x59
+gmstrip PASS spr_x_climb_shoot                  frames=3 frame=36x59
+gmstrip PASS spr_weapon_buster_charged          frames=6 frame=61x30
+gmstrip PASS spr_x_wall_kick_shoot              frames=3 frame=48x64
+gmstrip PASS spr_x_crouch_shoot                 frames=2 frame=51x40
+gmstrip PASS spr_wall_kick_spark                frames=4 frame=34x34
+gmstrip_audit: strips=35 frames=189 failed=0

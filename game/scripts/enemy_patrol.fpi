@@ -1,0 +1,9 @@
+; FPI role: old FPS Creator style :conditions:actions
+; This stays classic: numeric state, conditions by comma, actions by comma.
+:state=0:timerstart,state=1
+:state=1,wallright=1:faceleft,state=1
+:state=1,wallleft=1:faceright,state=1
+:state=1:movefore=1
+:state=1,plrdistwithin=180:rotatetoplr,timerstart,state=10
+:state=10,timergreater=40:shootplr=6,timerstart,state=1
+:healthless=1:destroy

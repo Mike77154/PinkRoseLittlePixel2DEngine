@@ -1,0 +1,33 @@
+world:
+    gravity: 9.81 m/s2
+    air_drag: 0.02
+    sleep_after: 1.0 s
+
+material wood:
+    density: 0.70
+    friction: 0.55
+    bounciness: 0.18
+    drag: 0.01
+
+body hero:
+    material: wood
+    mass: 78 kg
+    lock_rot: yes
+    shape: capsule(0.45, 1.80)
+
+zone lake @ x:20..60, y:-4..2:
+    gravity: 2.50 m/s2
+    drag: 0.35
+    buoyancy: 0.90
+    splash: yes
+
+rule moon_mode:
+    when moon == on
+    -> world.gravity = 1.62 m/s2
+    -> jump_force x1.80
+    -> call radial_impulse(20, 5)
+
+rule mud_patch:
+    when body enters #mud
+    -> friction +0.30
+    -> speed x0.70

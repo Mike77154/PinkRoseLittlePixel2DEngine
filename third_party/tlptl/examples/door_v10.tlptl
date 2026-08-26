@@ -1,0 +1,14 @@
+include "lib/policies.tlptl"
+
+[gate mansion_east]
+to="east_hall"
+video="doors/wood_01.avi"
+key="armor_key"
+use_preset="key_lock_policy, cinematic_gate"
+
+use:
+if has(key):
+!unlock
+!play_anim open
+!open
+@accept

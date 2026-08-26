@@ -1,0 +1,30 @@
+PinkRoseLittlePixel2DEngine v6.40 PRIMITIVE DROVERB VALIDATION
+
+Vendor database
+- primitive2d_database89 v0.4.0: PASS
+- shapes: 720
+- submodules: 57
+- emitted command test: 16321
+- supplied prebuilt Linux test preserved under legacy/prebuilt_reference and excluded from active builds
+
+New libraries
+- Primitive2DBridge89 v0.1.0 strict C89 test: PASS
+- PrimitiveVerbs89 v0.1.0 strict C89 test: PASS
+- DroVerb89 v0.1.0 strict C89 test: PASS
+- ASan+UBSan isolated new stack: PASS
+- active new vendor scan: no malloc/calloc/realloc/free, float/double, long long/int64_t/uint64_t tokens
+
+Macro behavior
+- DDSL `draw circle`: PASS; DroVerb -> PrimitiveVerbs -> Primitive2DBridge -> framebuffer; primitive draw count=1
+- DDSL `show spr_x_walk`: PASS; DroVerb -> SpriteVerbs -> SpriteAsset/imgcc0 -> free displayable pass; framebuffer changed
+- tutorial restored byte-for-byte after both temporary audits
+- actor_motion.ddsl2 SHA-256: 038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Engine
+- clean headless build: PASS
+- 240-frame baseline parity: projectiles=9 hits=0 pickups=1 gx2d_writes=1394 ddsl_emits=914 fluidum=15/15
+- 1000-frame parity: projectiles=9 hits=0 pickups=1 gx2d_writes=4434 ddsl_emits=2434 fluidum=15/15
+- primitive_stack: ready=1 shapes=720 droverb_providers=2
+
+Known inherited issue
+- baseline Nakama camera DSL package is missing nkd_build.h; existing build scripts skip that inherited broken vendor as documented by v6.38/v6.39. This integration does not remove or fabricate it.

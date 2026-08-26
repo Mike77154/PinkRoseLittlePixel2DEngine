@@ -1,0 +1,4 @@
+GiffyKin89 sample library package
+
+You may use, copy, modify, and integrate this code into your own projects.
+No warranty is provided. Verify behavior and performance in your engine.

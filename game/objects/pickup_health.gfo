@@ -1,0 +1,6 @@
+object pickup_health
+kind pickup
+sprite assets/sprites/pickup_health.png
+w 12
+h 12
+pickup heal 6

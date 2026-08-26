@@ -1,0 +1,12 @@
+transform spin(duration=1.0, *, new_widget=None, old_widget=None): {
+    delay duration
+    xcenter 0.5
+    ycenter 0.5
+    old_widget
+    events False
+    rotate 0.0
+    easeout (duration / 2) rotate 360.0
+    new_widget
+    events True
+    easein (duration / 2) rotate 720.0
+}

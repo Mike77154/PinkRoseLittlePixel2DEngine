@@ -1,0 +1,9 @@
+PinkRoseLittlePixel2DEngine V6.1 Projectile / Ammo / Life Rules
+
+Smoke build: OK via ./build_linux_smoke.sh
+Projectile regression: OK via ./build/PinkRoseLittlePixel2DEngine_headless --no-save --test-projectiles --frames 140 --preview build/projectile_regression.ppm
+Observed regression summary: spawned=7 hits=5 owner_ignored=0
+MSYS2 build: ./build_msys2_mingw32.sh or cmd //c build_win32_mingw32.bat
+
+No libs removed. V6.1 expands V6.0 with separated ammo, f-key projectile fire, player reset on death, and enemy destroy at 0 HP.
+Audit fixes: single GFO create pass, normalized dotted cooldown lookup, GFO kill on soft destroy, owner-safe projectile hits, bounded projectile naming, full HBX traits parsing, and headless projectile regression mode.

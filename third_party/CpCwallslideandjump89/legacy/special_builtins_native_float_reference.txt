@@ -1,0 +1,313 @@
+/*
+   special_builtins_native.c
+   PinkRoseLittlePixel2DEngine optional native wallslide / walljump builtins.
+
+   Purpose:
+   - Provide prlp2d_actor_apply_wall_slide() and prlp2d_actor_apply_wall_jump()
+     as pure C reusable verbs.
+   - No DSL dependency.
+   - No heap.
+   - No stdio required.
+   - C89-compatible.
+
+   Philosophy:
+   - This file can be used as a "secret builtin" / native oracle.
+   - It detects floor/walls using the engine's own native collision callbacks.
+   - It can either:
+       A) run fully native, using input probes from the engine, or
+       B) be called by word_actions / DDSL2 later as primitive verbs.
+
+   Mega Man X-like contract:
+   - Wallslide exists only when:
+       1) actor is not on floor
+       2) actor is touching a lateral wall
+       3) actor is pressing toward that wall
+       4) actor is falling faster than wall_slide_speed
+   - Walljump exists only while wallslide is active.
+     Touching a wall alone is intentionally insufficient.
+*/
+
+#ifndef SPECIAL_BUILTINS_NATIVE_C_INCLUDED
+#define SPECIAL_BUILTINS_NATIVE_C_INCLUDED
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct SpecialBuiltinProfile {
+    int use_wall_slide;
+    int use_wall_jump;
+
+    float wall_slide_speed;
+    float wall_jump_x;
+    float wall_jump_y;
+} SpecialBuiltinProfile;
+
+typedef struct SpecialBuiltinActor {
+    float x;
+    float y;
+    float w;
+    float h;
+
+    float vx;
+    float vy;
+    int facing;
+
+    int on_ground;
+    int wall_left;
+    int wall_right;
+
+    int is_wallsliding;
+} SpecialBuiltinActor;
+
+typedef int (*SpecialProbeFn)(void *user, const SpecialBuiltinActor *a);
+typedef int (*SpecialKeyAliasFn)(void *user, const char *key_or_alias);
+
+typedef struct SpecialBuiltinWorld {
+    void *user;
+
+    SpecialBuiltinProfile profile;
+
+    SpecialProbeFn probe_floor;
+    SpecialProbeFn probe_left_wall;
+    SpecialProbeFn probe_right_wall;
+
+    SpecialKeyAliasFn key_hold_alias;
+    SpecialKeyAliasFn key_press_alias;
+    SpecialKeyAliasFn key_release_alias;
+
+    const char *walkleft_alias;
+    const char *walkright_alias;
+    const char *jump_alias;
+} SpecialBuiltinWorld;
+
+void special_builtins_profile_defaults(SpecialBuiltinProfile *p);
+void special_builtins_world_defaults(SpecialBuiltinWorld *w);
+
+void special_actor_from_values(SpecialBuiltinActor *a,
+                               float x, float y, float width, float height,
+                               float vx, float vy, int facing);
+void special_actor_to_values(const SpecialBuiltinActor *a,
+                             float *vx, float *vy, int *facing);
+
+void special_reset_wallslide_state(SpecialBuiltinActor *a);
+void special_refresh_wall_sensors(const SpecialBuiltinWorld *w, SpecialBuiltinActor *a);
+int special_is_wallslide_candidate(const SpecialBuiltinWorld *w, const SpecialBuiltinActor *a);
+
+void prlp2d_actor_apply_wall_slide(const SpecialBuiltinWorld *w, SpecialBuiltinActor *a);
+void prlp2d_actor_apply_wall_jump(const SpecialBuiltinWorld *w, SpecialBuiltinActor *a);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* SPECIAL_BUILTINS_NATIVE_C_INCLUDED */
+
+/* Implementation */
+
+static int special_call_probe(SpecialProbeFn fn, void *user, const SpecialBuiltinActor *a) {
+    if (!fn) return 0;
+    return fn(user, a) ? 1 : 0;
+}
+
+static int special_call_key(SpecialKeyAliasFn fn, void *user, const char *key_or_alias) {
+    if (!fn || !key_or_alias) return 0;
+    return fn(user, key_or_alias) ? 1 : 0;
+}
+
+void special_builtins_profile_defaults(SpecialBuiltinProfile *p) {
+    if (!p) return;
+
+    p->use_wall_slide = 1;
+    p->use_wall_jump = 1;
+
+    p->wall_slide_speed = 1.60f;
+    p->wall_jump_x = 4.10f;
+    p->wall_jump_y = -7.50f;
+}
+
+void special_builtins_world_defaults(SpecialBuiltinWorld *w) {
+    if (!w) return;
+
+    w->user = 0;
+
+    special_builtins_profile_defaults(&w->profile);
+
+    w->probe_floor = 0;
+    w->probe_left_wall = 0;
+    w->probe_right_wall = 0;
+
+    w->key_hold_alias = 0;
+    w->key_press_alias = 0;
+    w->key_release_alias = 0;
+
+    w->walkleft_alias = "walkleft";
+    w->walkright_alias = "walkright";
+    w->jump_alias = "jump";
+}
+
+void special_actor_from_values(SpecialBuiltinActor *a,
+                               float x, float y, float width, float height,
+                               float vx, float vy, int facing) {
+    if (!a) return;
+
+    a->x = x;
+    a->y = y;
+    a->w = width;
+    a->h = height;
+
+    a->vx = vx;
+    a->vy = vy;
+    a->facing = facing;
+
+    a->on_ground = 0;
+    a->wall_left = 0;
+    a->wall_right = 0;
+    a->is_wallsliding = 0;
+}
+
+void special_actor_to_values(const SpecialBuiltinActor *a,
+                             float *vx, float *vy, int *facing) {
+    if (!a) return;
+
+    if (vx) *vx = a->vx;
+    if (vy) *vy = a->vy;
+    if (facing) *facing = a->facing;
+}
+
+void special_reset_wallslide_state(SpecialBuiltinActor *a) {
+    if (!a) return;
+    a->is_wallsliding = 0;
+}
+
+void special_refresh_wall_sensors(const SpecialBuiltinWorld *w, SpecialBuiltinActor *a) {
+    if (!w || !a) return;
+
+    a->on_ground = special_call_probe(w->probe_floor, w->user, a);
+    a->wall_left = special_call_probe(w->probe_left_wall, w->user, a);
+    a->wall_right = special_call_probe(w->probe_right_wall, w->user, a);
+}
+
+int special_is_wallslide_candidate(const SpecialBuiltinWorld *w, const SpecialBuiltinActor *a) {
+    int hold_left;
+    int hold_right;
+
+    if (!w || !a) return 0;
+    if (!w->profile.use_wall_slide) return 0;
+
+    if (a->on_ground) return 0;
+    if (!a->wall_left && !a->wall_right) return 0;
+    if (a->vy <= w->profile.wall_slide_speed) return 0;
+
+    hold_left = special_call_key(w->key_hold_alias, w->user, w->walkleft_alias);
+    hold_right = special_call_key(w->key_hold_alias, w->user, w->walkright_alias);
+
+    if (a->wall_left && hold_left) return 1;
+    if (a->wall_right && hold_right) return 1;
+
+    return 0;
+}
+
+void prlp2d_actor_apply_wall_slide(const SpecialBuiltinWorld *w, SpecialBuiltinActor *a) {
+    if (!w || !a) return;
+    if (!w->profile.use_wall_slide) return;
+
+    special_refresh_wall_sensors(w, a);
+
+    a->is_wallsliding = special_is_wallslide_candidate(w, a);
+
+    if (!a->is_wallsliding) return;
+
+    if (a->vy > w->profile.wall_slide_speed) {
+        a->vy = w->profile.wall_slide_speed;
+    }
+}
+
+void prlp2d_actor_apply_wall_jump(const SpecialBuiltinWorld *w, SpecialBuiltinActor *a) {
+    int jump_pressed;
+
+    if (!w || !a) return;
+    if (!w->profile.use_wall_jump) return;
+
+    special_refresh_wall_sensors(w, a);
+
+    jump_pressed = special_call_key(w->key_press_alias, w->user, w->jump_alias);
+    if (!jump_pressed) return;
+
+    if (a->on_ground) return;
+    if (!a->is_wallsliding) return;
+
+    if (a->wall_left) {
+        a->vx = w->profile.wall_jump_x;
+        a->vy = w->profile.wall_jump_y;
+        a->facing = 1;
+    } else if (a->wall_right) {
+        a->vx = -w->profile.wall_jump_x;
+        a->vy = w->profile.wall_jump_y;
+        a->facing = -1;
+    } else {
+        return;
+    }
+
+    a->is_wallsliding = 0;
+}
+
+/*
+   Adapter sketch for current G2 runner:
+
+   static int runner_probe_floor(void *user, const SpecialBuiltinActor *a) {
+       PRLP2DWorld *w = (PRLP2DWorld*)user;
+       return prlp2d_place_meeting_aabb(w, a->x, a->y + 1.0f, a->w, a->h);
+   }
+
+   static int runner_probe_left_wall(void *user, const SpecialBuiltinActor *a) {
+       PRLP2DWorld *w = (PRLP2DWorld*)user;
+       return prlp2d_place_meeting_aabb(w, a->x - 1.0f, a->y, a->w, a->h);
+   }
+
+   static int runner_probe_right_wall(void *user, const SpecialBuiltinActor *a) {
+       PRLP2DWorld *w = (PRLP2DWorld*)user;
+       return prlp2d_place_meeting_aabb(w, a->x + 1.0f, a->y, a->w, a->h);
+   }
+
+   static int runner_key_hold_alias(void *user, const char *alias) {
+       PRLP2DWorld *w = (PRLP2DWorld*)user;
+       return prlp2d_input_key_hold_or_alias(w, alias);
+   }
+
+   static int runner_key_press_alias(void *user, const char *alias) {
+       PRLP2DWorld *w = (PRLP2DWorld*)user;
+       return prlp2d_input_key_press_or_alias(w, alias);
+   }
+
+   static void runner_apply_special_wall_builtins(PRLP2DWorld *gw, PRLP2DEntity *ge) {
+       SpecialBuiltinWorld bw;
+       SpecialBuiltinActor ba;
+
+       special_builtins_world_defaults(&bw);
+       bw.user = gw;
+       bw.probe_floor = runner_probe_floor;
+       bw.probe_left_wall = runner_probe_left_wall;
+       bw.probe_right_wall = runner_probe_right_wall;
+       bw.key_hold_alias = runner_key_hold_alias;
+       bw.key_press_alias = runner_key_press_alias;
+
+       bw.profile.wall_slide_speed = gw->actor_profile.wall_slide_speed;
+       bw.profile.wall_jump_x = gw->actor_profile.wall_jump_x;
+       bw.profile.wall_jump_y = gw->actor_profile.wall_jump_y;
+
+       special_actor_from_values(&ba, ge->x, ge->y, ge->w, ge->h,
+                                 ge->vx, ge->vy, ge->facing);
+
+       prlp2d_actor_apply_wall_slide(&bw, &ba);
+       prlp2d_actor_apply_wall_jump(&bw, &ba);
+
+       ge->vx = ba.vx;
+       ge->vy = ba.vy;
+       ge->facing = ba.facing;
+       ge->on_ground = ba.on_ground;
+       ge->wall_left = ba.wall_left;
+       ge->wall_right = ba.wall_right;
+       ge->is_wallsliding = ba.is_wallsliding;
+   }
+*/

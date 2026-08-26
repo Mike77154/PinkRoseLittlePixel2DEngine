@@ -1,0 +1,1 @@
+CC0-style package stub for this generated refactor. Replace with your preferred project license if needed.

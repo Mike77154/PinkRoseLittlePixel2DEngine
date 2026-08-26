@@ -1,0 +1,7 @@
+SpriteVerbsMicroBridge89 protocol target
+- C89 only
+- fixed-capacity
+- no malloc/calloc/realloc/free
+- no float/double
+- no filesystem dependency
+- request resolution is provider-based

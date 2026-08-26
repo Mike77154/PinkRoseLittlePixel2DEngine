@@ -1,0 +1,5 @@
+# Should fail with --renpy-subset: inline Python is disabled.
+screen bad_python:
+    $ renpy.notify("not portable")
+    frame:
+        text "Bad"

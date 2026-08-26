@@ -1,0 +1,15 @@
+# Small HUD example using Ren'Py-like displayables and ScreenLang v0.3 controls.
+screen hud(player_hp, max_hp, notifications) tag hud zorder 100:
+    frame xpos 16 ypos 16 background "hud_frame.png":
+        vbox spacing 6:
+            text "HP" size 18 color "#ffeeee"
+            bar value player_hp range max_hp xsize 220
+            showif notifications:
+                text "New message" color "#ffee66"
+            use mini_inventory(player_hp):
+                textbutton "Open" action open_inventory
+
+screen mini_inventory(seed):
+    hbox spacing 4:
+        text "Bag" size 16
+        textbutton "Use" action use_selected

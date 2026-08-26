@@ -1,0 +1,34 @@
+PinkRoseLittlePixel2DEngine v6.37 validation
+
+NORMAL ENGINE SMOKE
+PinkRoseLittlePixel2DEngine v6.37 SPRITE MICROBRIDGE headless/profiler OK
+frames=240
+projectiles=9
+hits=0
+pickups=1
+gx2d_writes=1394
+ddsl_emits=914
+fluidum=15/15
+sprite_microbridge installed=1 entries=35
+
+BRIDGE AUDIT
+sprite_microbridge_audit: PASS
+five authoring routes exercised through SpriteVerbs89:
+- StaticSprite89
+- ImageSequencer89
+- RenList89
+- TileCell89
+- GMSpritestrip89
+
+GAMEMAKER STRIP AUDIT
+strips=35
+frames=189
+failed=0
+
+STANDALONE BRIDGE
+C89 -pedantic-errors -Wall -Wextra -Werror: PASS
+ASan + UBSan: PASS
+
+NOTE
+A full 6000-frame engine sanitizer/stress run was attempted but did not finish
+within the execution ceiling. It is deliberately not reported as PASS.

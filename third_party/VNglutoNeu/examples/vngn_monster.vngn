@@ -1,0 +1,40 @@
+script "Hospital route"
+version "0.1"
+title "VNglutoNeu demo"
+lang "es-MX"
+
+bind statement "bgload" => BACKGROUND
+bind statement "setimg" => SPRITE
+bind statement "music" => BGM
+bind statement "sound" => SFX
+bind statement "cm" => CLEAR_TEXT
+bind statement "goto" => JUMP
+bind statement "fi" => ENDIF
+bind statement "chapter" => LABEL
+bind statement "select" => MENU
+
+chapter start:
+mode adv
+scene "pasillo_noche" with "fade"
+music "guardia.ogg"
+say "Monika" "Otra noche en el hospital."
+cm
+bgload "almacen_polvoriento"
+setimg "monika_smile" at left
+if visits == 0
+say "Monika" "Todavía no hemos visto nada raro."
+fi
+select:
+option "Seguir con la ronda" -> ronda
+option "Ir al archivo" -> archivo
+endmenu
+goto ronda
+
+label archivo:
+echo print "archivo abierto desde native"
+end
+
+label ronda:
+sound "pasos.wav"
+narrate "El zumbido de los fluorescentes no perdona."
+end

@@ -1,0 +1,6 @@
+object pickup_weapon
+kind pickup
+sprite assets/sprites/pickup_weapon.png
+w 12
+h 12
+pickup weapon 4

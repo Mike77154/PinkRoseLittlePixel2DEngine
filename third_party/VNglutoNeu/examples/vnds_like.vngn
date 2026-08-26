@@ -1,0 +1,24 @@
+script "vnds-like"
+bind statement "bgload" => BACKGROUND
+bind statement "setimg" => SPRITE
+bind statement "text" => SAY
+bind statement "choice" => CHOICE
+bind statement "music" => BGM
+bind statement "sound" => SFX
+bind statement "fi" => ENDIF
+
+label start:
+bgload "hospital_hall"
+music "night_shift.ogg"
+text "Monika" "El dialecto VNDS también entra."
+choice "Ir a la enfermería" -> nurse
+choice "Seguir de frente" -> hall
+sound "door.wav"
+
+label nurse:
+narrate "La enfermería está a oscuras."
+end
+
+label hall:
+narrate "El pasillo se alarga."
+end

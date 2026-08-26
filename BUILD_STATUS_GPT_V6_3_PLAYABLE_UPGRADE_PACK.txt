@@ -1,0 +1,20 @@
+PinkRoseLittlePixel2DEngine v6.3 playable upgrade pack
+
+Base: v6.2 UPGRADE_PACK hotfix1
+Vendored libs: unchanged
+Modified files:
+- src/prlp2d_runner.c
+- src/prlp2d_upgrade_pack_bridge.c
+- src/prlp2d_upgrade_pack_bridge.h
+- docs_G2_V6_3_PLAYABLE_UPGRADE_PACK.md
+
+Build/test:
+- bash build_linux_smoke.sh: OK
+- projectile regression 140 frames: OK (spawned=7 hits=5 owner_ignored=0)
+- 600-frame soak: OK
+
+Controls on Win32:
+- F fires script projectile, now mirrored into 2D_projectboltbullet
+- Enter toggles pause menu
+- Escape closes pause, or quits when not paused
+- Arrow keys drive gmenu89 while paused

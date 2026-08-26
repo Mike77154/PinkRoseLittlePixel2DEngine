@@ -1,0 +1,91 @@
+VALIDATION - graphs_femmes third round
+
+Date: 2026-03-08
+
+1) Direct GCC build, strict C89 + analyzer
+
+Command:
+  gcc -std=c89 -pedantic -Wall -Wextra -Werror \
+      -Wstrict-prototypes -Wmissing-prototypes \
+      -Wshadow -Wconversion -fanalyzer \
+      -I. graph_femme_text_overlay.c tests/test_graph_femme_text_overlay.c \
+      -o test_out_ana
+
+Result:
+  OK
+
+2) Direct GCC build, tiny profile
+
+Command:
+  gcc -std=c89 -pedantic -Wall -Wextra -Werror \
+      -Wstrict-prototypes -Wmissing-prototypes \
+      -Wshadow -Wconversion \
+      -DTEXTOVERLAY_ENABLE_BOX=0 \
+      -DTEXTOVERLAY_ENABLE_CLAMP=0 \
+      -DTEXTOVERLAY_ENABLE_SYSTEM=0 \
+      -DTEXTOVERLAY_ENABLE_TEXT_ALIGN=0 \
+      -DTEXTOVERLAY_ENABLE_MEASURE_TEXT=0 \
+      -DTEXTOVERLAY_CACHE_MAX_LINES=4 \
+      -I. graph_femme_text_overlay.c tests/test_graph_femme_text_overlay.c \
+      -o test_out_tiny
+
+Result:
+  OK
+
+3) CMake normal profile
+
+Commands:
+  cmake -S . -B build
+  cmake --build build
+  ctest --test-dir build --output-on-failure
+
+Result:
+  PASS
+
+4) CMake tiny profile
+
+Commands:
+  cmake -S . -B build-tiny -DTEXTOVERLAY_PROFILE_TINY=ON
+  cmake --build build-tiny
+  ctest --test-dir build-tiny --output-on-failure
+
+Result:
+  PASS
+
+5) Additional compile matrix for optional features
+
+Commands:
+  gcc -std=c89 -pedantic -Wall -Wextra -Werror \
+      -Wstrict-prototypes -Wmissing-prototypes \
+      -DTEXTOVERLAY_ENABLE_RUNTIME_CACHE=0 \
+      -DTEXTOVERLAY_ENABLE_GLYPH_LUT=0 \
+      -c graph_femme_text_overlay.c -o gf_nocache_nolut.o
+
+Result:
+  PASS
+
+6) Local size notes
+
+Object .text sizes:
+  gf_normal.o         11378
+  gf_nocache_nolut.o   7806
+  gf_tiny.o            8732
+
+Host executable sizes (tests linked in):
+  normal executable    22647 .text
+  tiny executable      16128 .text
+
+7) Coverage touched by tests
+
+- defaults
+- final empty line
+- wraparound timer
+- separate block/text alignment
+- clamp and margins
+- height fallback when measure_text returns weak height
+- forced fixed metrics
+- simple fast path without measurement
+- glyph LUT path
+- runtime cache reuse
+- manual cache invalidation
+- system handle reuse

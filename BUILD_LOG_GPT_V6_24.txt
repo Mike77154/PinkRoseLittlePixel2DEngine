@@ -1,0 +1,5 @@
+LD build/PinkRoseLittlePixel2DEngine_headless
+PinkRoseLittlePixel2DEngine v6.23 DDSL2 WALLSLIDE FACING AUTHORING headless/profiler OK
+frames=240 seconds=0.180000 fps=1333.33 ms_frame=0.7500 rss_kb=13672
+projectiles=5 hits=0 pickups=1 preview=build/PinkRoseLittlePixel2DEngine_preview.ppm
+official: rpyl=1 ddsl2=1 fpi=1 fpi_ticks=18 gkin_queries=720 gkin_fallback=0 gx2d_writes=1382 ddsl_emits=902 ddsl_rules=21 ddsl_src=1191 keyoralias_generic=1

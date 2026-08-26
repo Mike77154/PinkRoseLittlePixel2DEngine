@@ -1,0 +1,51 @@
+ScreenLang DSL Modular C89 v0.3 build report
+
+Validation performed in this environment:
+
+1. Strict C89 build
+   make clean
+   make test CFLAGS='-std=c89 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -Isrc'
+   Result: PASS
+
+2. CLI smoke checks
+   ./sldsl_cli examples/demo.screen
+   ./sldsl_cli --bytecode examples/demo.screen
+   ./sldsl_cli --ui-run examples/demo.screen
+   ./sldsl_cli --json examples/demo.screen
+   ./sldsl_cli --bindings examples/demo.screen
+   ./sldsl_cli --decl examples/declarative.screen
+   ./sldsl_cli --decl examples/invalid_decl.screen
+   ./sldsl_cli --compile-only --auto examples/hud.screen
+   ./sldsl_cli --serialize examples/demo.sbc --compile-only examples/demo.screen
+   ./sldsl_cli --fuzz 8
+   ./examples/fake_renderer examples/hud.screen
+   Result: PASS
+
+3. Core hygiene greps
+   malloc/free/realloc/calloc in include/src: none
+   float/double in include/src: none
+   stdio/printf/fopen in include/src: none
+   TODO/FIXME/stub in include/src/docs/examples: none
+
+Implemented v0.3 items:
+- Kept indentation mode.
+- Added declarative mode with ':' + end/end N.
+- Added unclosed block and over-close diagnostics.
+- Added long-line diagnostics.
+- Added parse mode enum and auto detection.
+- Expanded binding for screen params, defaults, loop variables, actions.
+- Added semantic UI executor and evaluator callbacks.
+- Added semantic bytecode opcodes.
+- Added binary bytecode serialization/deserialization.
+- Added hot reload compile-then-swap helper.
+- Added fixed-capacity string interning.
+- Added stable node IDs.
+- Added compile-only tooling flag.
+- Added JSON-like AST export.
+- Added tests/fuzz smoke.
+- Added HUD example and fake renderer integration.
+- Added smaller workspace-style public header include/sldsl/public.h.
+
+Notes:
+- Expressions are still host-evaluated, not Python-evaluated inside the core.
+- Real rendering/action dispatch belongs to the engine backend through callbacks.

@@ -1,0 +1,6 @@
+CC src/prlp2d_runner.c
+LD build/PinkRoseLittlePixel2DEngine_headless
+PinkRoseLittlePixel2DEngine v6.25 DDSL2 CHARGED BUSTER AUTHORING headless/profiler OK
+frames=240 seconds=0.230000 fps=1043.48 ms_frame=0.9583 rss_kb=13868
+projectiles=5 hits=0 pickups=1 preview=build/PinkRoseLittlePixel2DEngine_preview.ppm
+official: rpyl=1 ddsl2=1 fpi=1 fpi_ticks=18 gkin_queries=720 gkin_fallback=0 gx2d_writes=1390 ddsl_emits=910 ddsl_rules=25 ddsl_src=1550 keyoralias_generic=1

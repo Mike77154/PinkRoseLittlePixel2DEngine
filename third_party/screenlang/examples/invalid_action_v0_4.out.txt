@@ -1,0 +1,6 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=244187201 head='bad_action' tail='' line=2 parent=0
+    [002] STMT id=327906787 head='textbutton' tail='"Buy" action Function(buy_item)' line=3 parent=1
+      - pos_00 = "Buy"
+      - text = "Buy"
+      - action = Function(buy_item)

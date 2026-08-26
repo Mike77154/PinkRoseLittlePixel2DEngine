@@ -1,0 +1,5 @@
+PinkRoseLittlePixel2DEngine v6.20 DDSL2 KEYORALIAS GENERIC
+- DDSL2 official runtime remains enabled.
+- Authored input rules compile per-rule to generic key_*_keyoralias official variables.
+- No per-alias DDSL2 variable table is generated for input.
+- Collision/time words still include literal query args such as place_free_m1_0.

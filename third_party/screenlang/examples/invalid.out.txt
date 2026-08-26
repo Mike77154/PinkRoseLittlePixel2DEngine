@@ -1,0 +1,13 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=325216830 head='bad' tail='' line=1 parent=0
+    [002] STMT id=340586465 head='mousearea' tail='hovered beep' line=2 parent=1
+      - hovered = beep
+      [003] STMT id=89331083 head='text' tail='"not allowed"' line=3 parent=2
+        - pos_00 = "not allowed"
+        - text = "not allowed"
+    [004] STMT id=1489108714 head='text' tail='"oops" color "#fff" color "#000"' line=4 parent=1
+      - pos_00 = "oops"
+      - text = "oops"
+      - color = "#fff"
+      - color = "#000"
+    [005] HAS id=1040052058 head='has' tail='vbox' line=5 parent=1

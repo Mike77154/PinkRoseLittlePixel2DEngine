@@ -1,0 +1,40 @@
+PinkRoseLittlePixel2DEngine v6.34 validation
+==========================
+
+Standalone modules:
+- SpriteAsset89 strict C89 tests: PASS
+- SpriteAsset89 RenPy-list + grid test: PASS
+- AssetRoute89 strict C89 tests: PASS
+- SpriteVerbs89 + Aseprite import strict C89 tests: PASS
+- All three standalone ASan + UBSan: PASS
+- protocol token audit (malloc/calloc/realloc/free/float/double/64-bit explicit): CLEAN
+
+End-to-end sprite path:
+- request logical name `x_hero`: PASS
+- AssetRoute89 scan game/assets/sprites: 14 aliases
+- SpriteVerbs89 lazy semantic asset creation: PASS
+- SpriteAsset89 -> imgcc0 0.6 decode: PASS
+- software render provider wrote pixels: PASS
+
+Engine clean build:
+- C89 build: PASS
+- compiler warnings: 0
+- 240-frame smoke: PASS
+- projectiles=9 hits=0 pickups=1
+- gx2d_writes=1394 ddsl_emits=914
+- Fluidum=15/15
+- sprite_stack ready=1, routes=14
+
+Engine stress:
+- 6000 frames: PASS
+- projectiles=9 hits=0 pickups=1
+- gx2d_writes=24434 ddsl_emits=12434
+- Fluidum=15/15
+
+Engine ASan + UBSan:
+- 6000 frames: PASS
+- no sanitizer abort / leak report
+
+Win32:
+- Win32 provider source and build list are wired.
+- No MinGW cross-compiler was available in this Linux environment, so no Win32 executable was produced here.

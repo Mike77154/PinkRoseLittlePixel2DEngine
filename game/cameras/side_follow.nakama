@@ -1,0 +1,9 @@
+# Nakama camera DSL role: camera behavior.
+camera side_follow
+  mode side_scroll
+  target active_player
+  viewport 320 180
+  deadzone 80 48
+  lookahead 48 0
+  snap_pixels 1
+end

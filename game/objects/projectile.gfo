@@ -1,0 +1,7 @@
+object projectile
+kind projectile
+sprite assets/sprites/x_buster.png
+w 8
+h 6
+solid 0
+script scripts/projectile_rules.ddsl2

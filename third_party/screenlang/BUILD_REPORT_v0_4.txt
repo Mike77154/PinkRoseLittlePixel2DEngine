@@ -1,0 +1,54 @@
+ScreenLang DSL Modular C89 v0.4 build report
+
+Validation performed in this environment:
+
+1. Strict C89 build and tests
+   make clean
+   make CFLAGS='-std=c89 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -Isrc' test
+   Result: PASS
+
+2. RenPy Subset v0.4 smoke checks
+   ./sldsl_cli --renpy-subset --compile-only examples/renpy_subset_v0_4.screen
+   ./sldsl_cli --renpy-subset --ui-run examples/renpy_subset_v0_4.screen
+   ./sldsl_cli --renpy-subset --compile-only examples/invalid_python_v0_4.screen
+   ./sldsl_cli --renpy-subset --compile-only examples/invalid_action_v0_4.screen
+   ./sldsl_cli --renpy-subset --compile-only examples/invalid_condition_v0_4.screen
+   Result: PASS
+
+3. Existing v0.3 smoke checks retained
+   ./sldsl_cli examples/demo.screen
+   ./sldsl_cli --strict examples/invalid.screen
+   ./sldsl_cli --decl examples/declarative.screen
+   ./sldsl_cli --decl examples/invalid_decl.screen
+   ./sldsl_cli --compile-only --auto examples/hud.screen
+   ./sldsl_cli --fuzz 8
+   ./sldsl_cli --serialize examples/demo.sbc --compile-only examples/demo.screen
+   ./examples/fake_renderer examples/hud.screen
+   Result: PASS
+
+4. Core hygiene greps
+   malloc/free/realloc/calloc in include/src: none
+   float/double in include/src: none
+   stdio/printf/fopen in include/src: none
+
+Implemented v0.4 items:
+- Added version minor 4.
+- Added SlDslParseOptions strict_no_python, strict_portable_actions, strict_simple_conditions.
+- Added sldsl_parse_options_renpy_subset().
+- Added sldsl_action_is_portable() and sldsl_condition_is_simple().
+- Added CLI flag --renpy-subset.
+- Added inline '$' parsing as Python node so subset mode rejects it cleanly.
+- Added strict subset rejection for python blocks, inline Python, non-portable action names, and complex conditions.
+- Added portable action whitelist for Start, Return, Jump, Call, Show, Hide, ShowMenu, ShowTransient, ToggleScreen, MainMenu, Quit, NullAction, SetScreenVariable/SetScreenVar, SetVariable, Toggle*, Increment*.
+- Added simple action argument validation.
+- Expanded built-in registry with label, null, dismiss, nearrect and richer imagebutton/window/button/bar/text/position properties.
+- Added acceptance for common state-prefixed style properties when the base property exists.
+- Fixed action-property classification: selected is now a boolean/expression property, not an action callback; released and clicked are action callbacks.
+- Added on/use tail clause parsing for event/action/id/as/target.
+- Added use-clause emission to bytecode and UI executor.
+- Fixed consecutive independent if statements in UI execution.
+- Added examples/renpy_subset_v0_4.screen and invalid subset examples.
+
+Notes:
+- This is a portable Ren'Py-like subset, not a complete Ren'Py runtime.
+- Expressions and action side effects are still engine-owned through callbacks.

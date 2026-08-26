@@ -1,0 +1,7 @@
+PinkRoseLittlePixel2DEngine V5.8 TimeClocker Layer
+
+Base: V5.7 HUD Layer.
+Added: third_party/timeclocker, include path, source file, runner bridge.
+Removed libs: none.
+Smoke: ./build_linux_smoke.sh passed in Linux/headless.
+Win32: build scripts updated through includes_common/sources_common, intended for MSYS2 MinGW32.

@@ -1,0 +1,25 @@
+PinkRoseLittlePixel2DEngine v6.29 SANITIZED VENDORS
+Validation date: 2026-08-18
+
+NORMAL BUILD
+- GCC C89 clean build: PASS
+- -Wall -Wextra warnings: 0
+- 240-frame smoke: PASS
+  projectiles=9 hits=0 pickups=1
+  rpyl=1 ddsl2=1 fpi=1
+  gx2d_writes=1394 ddsl_emits=914 ddsl_rules=26
+- 6000-frame stress: PASS
+  projectiles=9 hits=0 pickups=1
+  rpyl=1 ddsl2=1 fpi=1
+  gx2d_writes=24434 ddsl_emits=12434 ddsl_rules=26
+
+SANITIZERS
+- AddressSanitizer + UndefinedBehaviorSanitizer build: PASS
+- 240 frames: PASS
+- 6000 frames: PASS
+- UBSan runtime errors: 0
+- ASan errors: 0
+- LeakSanitizer reports: 0
+
+NOTE
+Win32 runtime was not executed in this Linux validation environment. The Win32 build path and no-heap async input backend are vendored and wired, but should be smoke-tested in the target MSYS2/MinGW32 environment after extraction.

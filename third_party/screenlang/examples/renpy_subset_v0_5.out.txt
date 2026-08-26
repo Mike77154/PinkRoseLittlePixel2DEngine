@@ -1,0 +1,75 @@
+ui.screen_begin hud params=player_hp, max_hp, has_weapon
+  ui.prop params=player_hp, max_hp, has_weapon
+  ui.prop tag=hud
+  ui.prop zorder=100
+  ui.prop modal=False
+  ui.default page="main"
+  ui.default ticks=0
+  ui.begin frame
+    ui.prop xpos=8
+    ui.prop ypos=8
+    ui.prop xsize=320
+    ui.prop ysize=180
+    ui.prop padding=8
+    ui.prop background="#0008"
+    ui.begin vbox
+      ui.prop spacing=4
+      ui.begin text
+        ui.prop pos_00="HUD"
+        ui.prop text="HUD"
+        ui.prop style=hud_text
+      ui.end text
+      ui.condition_begin if expr=has_weapon active=1
+        ui.begin text
+          ui.prop pos_00="Armed"
+          ui.prop text="Armed"
+          ui.prop color="#aaffaa"
+        ui.end text
+      ui.condition_end if active=1
+      ui.condition_begin elif expr=wearing_armor active=0
+      ui.condition_end elif active=0
+      ui.condition_begin else active=0
+      ui.condition_end else active=0
+      ui.condition_begin if expr=player_hp < 20 active=1
+        ui.begin text
+          ui.prop pos_00="Danger"
+          ui.prop text="Danger"
+          ui.prop style=danger_text
+        ui.end text
+      ui.condition_end if active=1
+      ui.begin textbutton
+        ui.prop pos_00="Stats"
+        ui.prop text="Stats"
+        ui.prop action=SetScreenVariable("page", "stats")
+        ui.action textbutton -> SetScreenVariable("page", "stats")
+ui.dispatch SetScreenVariable argc=2 arg0="page" arg1="stats"
+ui.dispatch_status=0
+ui.var page=stats
+ui.var ticks=0
+      ui.end textbutton
+      ui.begin textbutton
+        ui.prop pos_00="Tick"
+        ui.prop text="Tick"
+        ui.prop action=[IncrementScreenVariable("ticks"), ToggleScreenVariable("blink")]
+        ui.action textbutton -> [IncrementScreenVariable("ticks"), ToggleScreenVariable("blink")]
+ui.dispatch_raw [IncrementScreenVariable("ticks"), ToggleScreenVariable("blink")]
+ui.dispatch_status=0
+ui.var page=stats
+ui.var ticks=1
+ui.var blink=1
+      ui.end textbutton
+      ui.begin bar
+        ui.prop value=player_hp
+        ui.prop range=max_hp
+        ui.prop xsize=220
+        ui.prop released=NullAction()
+        ui.action bar -> NullAction()
+ui.dispatch NullAction argc=0
+ui.dispatch_status=0
+ui.var page=stats
+ui.var ticks=1
+ui.var blink=1
+      ui.end bar
+    ui.end vbox
+  ui.end frame
+ui.screen_end hud

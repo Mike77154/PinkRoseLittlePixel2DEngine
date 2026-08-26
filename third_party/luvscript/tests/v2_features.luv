@@ -1,0 +1,6 @@
+set a = abs(-3)
+set b = clamp(12, 0, 9)
+set c = fixed(2)
+set d = len("abc")
+set e = type(c)
+do trace "v2 features"

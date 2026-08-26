@@ -1,0 +1,13 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=888078293 head='inventory' tail='' line=2 parent=0
+    [002] STMT id=117235091 head='frame' tail='xpos 20 ypos 20' line=3 parent=1
+      - xpos = 20
+      - ypos = 20
+      [003] STMT id=1722434346 head='vbox' tail='' line=4 parent=2
+        [004] STMT id=362472735 head='text' tail='"Items"' line=5 parent=3
+          - pos_00 = "Items"
+          - text = "Items"
+        [005] STMT id=20586185 head='textbutton' tail='"Use" action use_selected' line=6 parent=3
+          - pos_00 = "Use"
+          - text = "Use"
+          - action = use_selected

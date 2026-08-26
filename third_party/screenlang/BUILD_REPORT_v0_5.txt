@@ -1,0 +1,63 @@
+ScreenLang DSL Modular C89 v0.5 build report
+
+Validation performed in this environment:
+
+1. Strict C89 build and tests
+   make clean
+   make CFLAGS='-std=c89 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -Isrc' test
+   Result: PASS
+
+2. RenPy Subset v0.5 smoke checks
+   ./sldsl_cli --renpy-subset --compile-only examples/renpy_subset_v0_5.screen
+   ./sldsl_cli --renpy-subset --ui-run examples/renpy_subset_v0_5.screen
+   ./sldsl_cli --renpy-subset --styles examples/renpy_subset_v0_5.screen
+   ./sldsl_cli --renpy-subset --layout examples/renpy_subset_v0_5.screen
+   ./sldsl_cli --renpy-subset --cook examples/renpy_subset_v0_5.sld5 --compile-only examples/renpy_subset_v0_5.screen
+   Result: PASS
+
+3. Existing v0.4 subset checks retained
+   ./sldsl_cli --renpy-subset --compile-only examples/renpy_subset_v0_4.screen
+   ./sldsl_cli --renpy-subset --ui-run examples/renpy_subset_v0_4.screen
+   ./sldsl_cli --renpy-subset --compile-only examples/invalid_python_v0_4.screen
+   ./sldsl_cli --renpy-subset --compile-only examples/invalid_action_v0_4.screen
+   ./sldsl_cli --renpy-subset --compile-only examples/invalid_condition_v0_4.screen
+   Result: PASS
+
+4. Existing v0.3 smoke checks retained
+   ./sldsl_cli examples/demo.screen
+   ./sldsl_cli --strict examples/invalid.screen
+   ./sldsl_cli --decl examples/declarative.screen
+   ./sldsl_cli --decl examples/invalid_decl.screen
+   ./sldsl_cli --compile-only --auto examples/hud.screen
+   ./sldsl_cli --fuzz 8
+   ./sldsl_cli --serialize examples/demo.sbc --compile-only examples/demo.screen
+   ./examples/fake_renderer examples/hud.screen
+   Result: PASS
+
+5. SLD5 deserialize smoke check
+   cc -std=c89 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -Isrc -o /tmp/check_sld5 /tmp/check_sld5.c libsldsl.a
+   /tmp/check_sld5
+   Result: PASS
+
+6. Core hygiene greps
+   malloc/free/realloc/calloc in include/src: none
+   float/double in include/src: none
+   stdio printf/scanf/fopen in include/src: none
+
+Implemented v0.5 items:
+- Version bumped to 0.5.0.
+- Preserved unknown condition fallback: ui-run treats unknown non-empty conditions as true by default.
+- Added optional SlDslEvalCallbacks.unknown_condition_policy for stricter hosts.
+- Added condition_begin/condition_end callbacks for if/elif/else/showif structure.
+- Added SlDslAction parser and SlDslActionDispatch helper.
+- Added fixed-capacity SlDslScreenVars table and builtin Set/Toggle/Increment screen-variable mutations.
+- Added SlDslStyleTable collection, parent links, inherited lookup, and --styles CLI dump.
+- Added SlDslLayout integer preview resolver and --layout CLI dump.
+- Added cooked AST+bytecode SLD5 binary APIs and --cook CLI path.
+- Added examples/renpy_subset_v0_5.screen and generated smoke outputs.
+- Updated README, API overview, v0.5 notes, Makefiles, and manifest.
+
+Notes:
+- This remains a portable Ren'Py-like subset, not a full Ren'Py runtime.
+- Real expression evaluation, rendering, input dispatch, transitions, and Python actions remain host-owned.
+- The layout resolver is a deterministic preview/resolution helper, not a final renderer.

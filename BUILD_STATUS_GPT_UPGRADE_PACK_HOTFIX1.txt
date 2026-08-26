@@ -1,0 +1,12 @@
+G2 v6.2 upgrade pack hotfix 1
+
+Fixes:
+- Removed comment lines from sources_common.txt/includes_common.txt style build lists.
+- build_msys2_mingw32.sh now skips blank/comment lines in include/source lists.
+- build_win32_mingw32.bat now skips blank/comment/rem lines in include/source lists.
+
+Reason:
+- MinGW/Windows build was trying to compile the literal line:
+  # G2 upgrade pack vendor libs (vended unmodified; integration code lives in src/)
+
+Vendor sources remain unmodified.

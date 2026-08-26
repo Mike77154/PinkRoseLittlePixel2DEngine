@@ -1,0 +1,6 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=2048864596 head='bad_condition' tail='' line=2 parent=0
+    [002] IF id=510639218 head='if' tail='inventory[item].durability > 10' line=3 parent=1
+      [003] STMT id=1090498217 head='text' tail='"Too complex"' line=4 parent=2
+        - pos_00 = "Too complex"
+        - text = "Too complex"

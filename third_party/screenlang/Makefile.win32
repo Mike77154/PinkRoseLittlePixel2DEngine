@@ -1,0 +1,62 @@
+CC ?= gcc
+AR ?= ar
+CFLAGS ?= -std=c89 -Wall -Wextra -pedantic -D_WIN32 -Iinclude -Isrc
+ARFLAGS ?= rcs
+EXEEXT = .exe
+
+LIB_SRCS = \
+ src/sldsl_api.c \
+ src/sldsl_token.c \
+ src/sldsl_bytecode.c \
+ src/sldsl_polysym.c \
+ src/sldsl_symtab.c \
+ src/sldsl_lexer.c \
+ src/sldsl_parser.c \
+ src/sldsl_semantics.c \
+ src/sldsl_common.c \
+ src/sldsl_ast.c \
+ src/sldsl_vm.c \
+ src/sldsl_runtime.c \
+ src/sldsl_transpiler.c \
+ src/sldsl_alloc.c \
+ src/sldsl_arena.c \
+ src/sldsl_io.c \
+ src/sldsl_opcodes.c \
+ src/sldsl_bind.c \
+ src/sldsl_internal.c \
+ src/sldsl_span.c \
+ src/sldsl_types.c \
+ src/sldsl_registry.c \
+ src/sldsl_warper.c \
+ src/sldsl_build.c \
+ src/sldsl_value.c \
+ src/sldsl_program.c \
+ src/sldsl_diag.c \
+ src/sldsl_dump.c \
+ src/sldsl_execute.c \
+ src/sldsl_action.c \
+ src/sldsl_style.c \
+ src/sldsl_layout.c \
+ src/sldsl_cooker.c \
+ src/sldsl_string.c \
+ src/sldsl_public.c \
+ src/sldsl_fuzz.c
+
+LIB_OBJS = $(LIB_SRCS:.c=.o)
+CLI_OBJ = src/sldsl_cli.o
+
+all: libsldsl.a sldsl_cli$(EXEEXT)
+
+libsldsl.a: $(LIB_OBJS)
+	$(AR) $(ARFLAGS) $@ $(LIB_OBJS)
+
+sldsl_cli$(EXEEXT): libsldsl.a $(CLI_OBJ)
+	$(CC) $(CFLAGS) -o $@ $(CLI_OBJ) libsldsl.a -lkernel32
+
+examples\fake_renderer$(EXEEXT): libsldsl.a examples\fake_renderer.c
+	$(CC) $(CFLAGS) -o $@ examples\fake_renderer.c libsldsl.a -lkernel32
+
+clean:
+	del /Q src\*.o libsldsl.a sldsl_cli$(EXEEXT) examples\fake_renderer$(EXEEXT) 2>NUL || exit 0
+
+.PHONY: all clean

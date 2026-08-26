@@ -1,0 +1,9 @@
+object enemy
+kind enemy
+sprite assets/sprites/x_drone.png
+w 16
+h 16
+hp 6
+max_hp 6
+solid 0
+script scripts/enemy_patrol.fpi

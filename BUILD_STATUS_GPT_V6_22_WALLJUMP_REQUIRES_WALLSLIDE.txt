@@ -1,0 +1,17 @@
+PinkRoseLittlePixel2DEngine v6.22 DDSL2 WALLJUMP REQUIRES WALLSLIDE
+
+Build: PASS
+Command: ./build_headless_gcc.sh
+
+Result:
+PinkRoseLittlePixel2DEngine v6.22 DDSL2 WALLJUMP REQUIRES WALLSLIDE headless/profiler OK
+frames=240 seconds=0.160000 fps=1500.00 ms_frame=0.6667 rss_kb=14704
+projectiles=5 hits=0 pickups=1 preview=build/PinkRoseLittlePixel2DEngine_preview.ppm
+official: rpyl=1 ddsl2=1 fpi=1 fpi_ticks=18 gkin_queries=720 gkin_fallback=0 gx2d_writes=1377 ddsl_emits=897 ddsl_rules=19 ddsl_src=1073 keyoralias_generic=1
+
+Patch:
+- Removed direct `if key_press jump and ISonWall then wall_jump` authoring rule.
+- Added script-derived `ISWallSliding` state.
+- Added `mark_wallslide` / `set_wallsliding` action word.
+- Walljump now requires `ISWallSliding`.
+- Wallslide is still authored by DDSL2 conditions, not a genre-specific C guard.

@@ -1,0 +1,5 @@
+PinkRoseLittlePixel2DEngine v6.16 WINDOW DEFAULT HOTFIX
+- Source patched so Windows opens interactive window by default.
+- Headless/profiler retained via --headless or --bench.
+- Win32 frame timing patched to QueryPerformanceCounter.
+- Linux/headless smoke build tested in container.

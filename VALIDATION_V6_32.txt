@@ -1,0 +1,71 @@
+PinkRoseLittlePixel2DEngine v6.32 CPC PROVIDERIZED WALL MODULE
+
+CpCwallslideandjump89 v0.2 providerization
+============================================
+
+Provider surfaces:
+- collision / grounded query
+- left/right wall queries
+- input hold/press aliases
+- movement velocity/facing/wallslide state
+
+Provider semantics:
+- query: TRUE / FALSE / DECLINE
+- movement: HANDLED / NOT_HANDLED
+- providers are optional and independently replaceable
+- provider decline falls back to v0.1 callbacks / actor snapshot
+
+Strict module tests
+-------------------
+CpCwallslideandjump89 legacy API: PASS
+CpCwallslideandjump89 providers: PASS
+Provider test ASan + UBSan: PASS
+C89 flags: -std=c89 -pedantic -Wall -Wextra -Werror
+
+Full engine clean build / smoke
+-------------------------------
+PinkRoseLittlePixel2DEngine v6.32 CPC PROVIDERIZED WALL MODULE headless/profiler OK
+frames=240
+projectiles=9
+hits=0
+pickups=1
+gx2d_writes=1394
+ddsl_emits=914
+fluidum=15/15
+
+Full engine stress
+------------------
+frames=6000
+projectiles=9
+hits=0
+pickups=1
+fpi_ticks=429
+gkin_queries=18000
+gx2d_writes=24434
+ddsl_emits=12434
+fluidum=15/15
+
+Full engine ASan + UBSan
+------------------------
+frames=6000
+status=0
+No AddressSanitizer, UndefinedBehaviorSanitizer or LeakSanitizer diagnostic.
+
+Tutorial isolation
+------------------
+game/scripts/actor_motion.ddsl2 SHA-256:
+038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+No src/ or game/ code calls cpcwsj89_step(), cpcwsj89_apply_wallslide(),
+or cpcwsj89_apply_walljump(). The stock DDSL2 MMX tutorial remains the
+manual/didactic implementation.
+
+Policy scan
+-----------
+Active CpCwallslideandjump89 include/src contain no malloc/calloc/realloc/free,
+no float/double and no math.h/libm dependency.
+
+Platform note
+-------------
+Linux/headless validation executed. Win32 build scripts remain wired, but a
+MinGW Win32 toolchain was not available in this environment for execution.

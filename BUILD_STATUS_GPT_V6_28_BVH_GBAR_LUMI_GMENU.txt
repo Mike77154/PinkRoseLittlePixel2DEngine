@@ -1,0 +1,29 @@
+PinkRoseLittlePixel2DEngine v6.28 BVH+GBAR LUMI+GMENU
+
+Status: PASS
+
+Build:
+  ./build_headless_gcc.sh
+
+Smoke:
+  PinkRoseLittlePixel2DEngine v6.28 BVH+GBAR LUMI+GMENU headless/profiler OK
+  frames=240
+  projectiles=9
+  pickups=1
+  rpyl=1 ddsl2=1 fpi=1
+  gkin_fallback=0
+  keyoralias_generic=1
+
+Long perf check:
+  frames=2400
+  fps=2242.99
+  ms_frame=0.4458
+  rss_kb=23428
+
+Integrated active UI slots:
+  BVH -> GBAR89 bars
+  LUMI -> GMENU89 menu overlay
+
+Profiler:
+  ui_bvh_gbar=0.020833 ms/frame
+  ui_lumi_gmenu=0.020833 ms/frame

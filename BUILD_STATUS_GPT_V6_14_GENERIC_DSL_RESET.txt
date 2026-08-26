@@ -1,0 +1,14 @@
+PinkRoseLittlePixel2DEngine v6.14 GENERIC DSL RESET
+
+Build: PASS (./build_headless_gcc.sh)
+Smoke: PASS, 180 frames, preview build/PinkRoseLittlePixel2DEngine_preview.ppm
+
+Important: v6.14 removes the genre-specific guard calls from the fixed update loop.
+Gameplay authority is now in DSL scripts:
+- scripts/actor_platformer.ddsl2
+- scripts/projectile_life.ddsl2
+- mechanics.ddsl2
+- objects/*.gfo
+- rooms/rm_dsl_reset_lab.yy
+
+The scene was intentionally reduced to a small movement lab so performance and physics can be tested before re-adding enemy load.

@@ -1,0 +1,12 @@
+PinkRoseLittlePixel2DEngine v6.42 VISUAL FOOT ANCHOR
+
+PASS: clean Linux build.
+PASS: 240-frame gameplay parity: projectiles=9 pickups=1 gx2d_writes=1394 ddsl_emits=914.
+PASS: 1000-frame gameplay parity: projectiles=9 pickups=1 gx2d_writes=4434 ddsl_emits=2434.
+PASS: attached X visual rendered once in final frame.
+PASS: alpha-aware foot anchor reports foot_error_px=0.
+PASS: physical player body remains 16x24 and is the active_actor/camera target.
+PASS: x_visual is kind visual, non-solid, non-control.
+PASS: wall tiling remains active: 114 tile draws in final frame.
+PASS: camera script remains active: camera=320x180 scene=640x360 cam=88,178 at 240/1000-frame runs.
+PASS: actor_motion.ddsl2 SHA-256 remains 038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265.

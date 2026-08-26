@@ -1,0 +1,24 @@
+PinkRoseLittlePixel2DEngine V5.6 DDSL2 Ergonomics Expansion
+
+Status: Linux/headless smoke build passed.
+Base: V5.5 GK89 Command Layer.
+Libraries removed: none.
+Vendored libraries preserved and expanded.
+
+Verified command:
+  ./build_linux_smoke.sh
+
+Verified output summary:
+  IMGCC0 loaded PNG/GIF/BMP demo sprites.
+  GravScript profile loaded.
+  build/PinkRoseLittlePixel2DEngine_headless linked.
+  PinkRoseLittlePixel2DEngine headless smoke OK.
+
+Main changes:
+  - DDSL2 key.press KEY / key.hold KEY / key.release KEY syntax.
+  - Key aliases from GFO/DDSL2 variables.
+  - DDSL2 and/or plus &&/|| aliases.
+  - Comma-separated action lists.
+  - DDSL2 += and -= lowering.
+  - GFO create var/let declarations.
+  - Per-entity dynamic variable persistence for self scripts.

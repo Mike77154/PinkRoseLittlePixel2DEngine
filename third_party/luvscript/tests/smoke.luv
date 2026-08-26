@@ -1,0 +1,9 @@
+remember highscore = 7
+set score = 0
+when score < 3
+  add 1 to score
+end
+repeat 2
+  increase score by 1
+end
+show "done"

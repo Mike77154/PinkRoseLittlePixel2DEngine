@@ -1,0 +1,1 @@
+error:3:4: condition is outside ScreenLang RenPy Subset v0.5: 'inventory[item].durability > 10'

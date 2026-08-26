@@ -1,0 +1,11 @@
+PinkRoseLittlePixel2DEngine v6.36 validation
+
+AssetRoute89 strict test: PASS
+SpriteAsset89 strict test: PASS
+Full clean engine build: PASS
+MMX GameMaker strip audit: 35 strips / 189 frames / 0 failed
+Normal smoke 240 frames: PASS
+Runtime player strip: spr_x_walk -> spr_x_walk_strip14.png -> 14 frames of 49x53
+Frame 1 and frame 6 previews differ, confirming playback advances to another subimage.
+
+Note: a long 6000-frame stress was not used as the release gate for this change; strip-specific validation is the audit above plus normal smoke.

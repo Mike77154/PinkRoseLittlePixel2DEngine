@@ -1,0 +1,11 @@
+PinkRoseLittlePixel2DEngine v6.23 DDSL2 WALLSLIDE FACING AUTHORING
+
+Patch scope:
+- No builtin wallslide/walljump used.
+- Wallslide remains authored in DDSL2.
+- While wallsliding on a left wall, actor faces right.
+- While wallsliding on a right wall, actor faces left.
+- Walljump still requires ISWallSliding.
+
+Build/run should produce:
+PinkRoseLittlePixel2DEngine v6.23 DDSL2 WALLSLIDE FACING AUTHORING headless/profiler OK

@@ -1,0 +1,46 @@
+PinkRoseLittlePixel2DEngine v6.39 HOWLUND WINDOW CUTOVER VALIDATION
+
+HOWM89 upstream core
+  C89 strict test: PASS
+  Protocol89 audit: PASS
+  X11 backend strict compile: PASS
+
+GenWin -> HOWM89 bridge
+  C89 -pedantic-errors -Wall -Wextra -Werror: PASS
+  fake provider lifecycle/create/apply/query/destroy: PASS
+  ASan + UBSan targeted bridge test: PASS
+
+Active window ownership
+  third_party/hwnd_window directory: ABSENT
+  runner direct CreateWindow/RegisterClass: 0
+  active old HWND-Core Rendimental symbol: 0
+  Win32 native creation is confined to HOWM89 Win32 backend.
+
+Rendimental
+  REN_WIN_BACKEND_HOWM89 generic adapter: PASS compile
+  adapter wrapper storage: static fixed-capacity
+
+Engine
+  clean Linux smoke: PASS
+  240-frame baseline parity: PASS
+  1000-frame run: PASS
+    projectiles=9
+    hits=0
+    pickups=1
+    gx2d_writes=4434
+    ddsl_emits=2434
+    fluidum=15/15
+    sprite_stack ready
+    display_sextet ready
+  GameMaker strip audit: 35 strips / 189 frames / 0 failed
+  Sprite microbridge audit: PASS
+  Display sextet cross-provider test: PASS
+
+Long-run note
+  A requested 6000-frame run did not complete within the execution window due to the existing sprite/image runtime cost. No 6000-frame PASS is claimed for this release.
+
+Win32 note
+  This Linux environment has no MinGW cross compiler, so the final Win32 executable was not built or executed here. The Win32 source list now compiles the bundled HOWM89 Win32 backend and the runner no longer creates/registers native windows directly.
+
+Baseline debt preserved
+  nakama_camera_dsl still lacks nkd_build.h in the inherited package. Build scripts keep the existing visible skip behavior; no Nakama code was deleted to make v6.39 pass.

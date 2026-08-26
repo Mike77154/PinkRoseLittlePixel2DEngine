@@ -1,0 +1,15 @@
+Verified locally with:
+
+    make clean
+    make test
+    make demo
+
+Compiler flags:
+
+    -std=c89 -pedantic -Wall -Wextra -Iinclude
+
+The public header, source, tests, and example were also scanned for these forbidden tokens:
+
+    malloc free realloc stdio stdin float double
+
+No matches were found in include/, src/, tests/, or examples/.

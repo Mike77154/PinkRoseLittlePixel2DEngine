@@ -1,0 +1,6 @@
+PinkRoseLittlePixel2DEngine v6.25 CHARGED BUSTER AUTHORING
+- Adds DDSL2-authored 3-level buster.
+- Small yellow lemons on key_press shoot.
+- Medium green shot on release after >90 frames (~1.5s).
+- Big light-blue shot on release after >138 frames (~2.3s).
+- Charge resets after release.

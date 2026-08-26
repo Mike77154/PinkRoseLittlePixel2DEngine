@@ -1,0 +1,4 @@
+# LUMI role: stage menu mock; not gameplay logic.
+screen stage_select
+  button lab_boot at 80 80 goto lab_boot
+end

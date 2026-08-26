@@ -1,0 +1,6 @@
+PinkRoseLittlePixel2DEngine v6.4 GPT patch build status
+
+Smoke build: OK
+Projectile regression: OK (spawned=6 hits=5 owner_ignored=0)
+600-frame soak: OK
+Vendor sources: unchanged; patch is bridge/runner/game glue only.

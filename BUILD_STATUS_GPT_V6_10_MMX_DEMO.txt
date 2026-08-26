@@ -1,0 +1,6 @@
+PinkRoseLittlePixel2DEngine v6.10 MMX Demo
+- Added MMX-like stage, objects, player controller, FPI enemies/boss, HUD and support DSL samples.
+- Added C89 FPI bindings: timergreater/timerless/healthless/healthgreater/timerstart/shootplr/spawnprojectile/destroy.
+- Headless smoke build intended via ./build_headless_gcc.sh.
+- Validated on Linux headless smoke build: PASS.
+- Preview generated: build/PinkRoseLittlePixel2DEngine_preview.ppm and build/PinkRoseLittlePixel2DEngine_preview.png.

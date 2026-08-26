@@ -1,0 +1,29 @@
+PinkRoseLittlePixel2DEngine v6.15 BARE RUNNER PROFILER
+
+Status: PASS
+
+What changed:
+- Replaced previous patched runner with a generic bare runner.
+- Deleted old game scripts and rebuilt game/ from scratch, preserving only assets.
+- Removed genre-specific runtime guards.
+- Behavior now comes from scripts/configs loaded once at boot.
+- Runner produces build/perf_report.csv and build/library_integration_order.md.
+
+Validated:
+- Full vendor source list compiled and linked through build_headless_gcc.sh.
+- Headless scripted benchmark ran 6000 frames.
+- Preview generated: build/v615_6000.ppm and build/v615_6000.png.
+
+Sandbox benchmark:
+frames=6000
+seconds=0.560000
+fps=10714.29
+ms_per_frame=0.0933
+rss_kb=5048
+projectiles_spawned=5
+projectile_hits=0
+pickups_taken=1
+
+Known limitation:
+- Projectile spawn works; projectile hit regression is not passing yet in this bare reset scene because the test wall/enemy layout currently blocks/misses the scripted shot. This is intentionally visible instead of hidden by a hardcoded guard.
+- Runtime profiling is per generic system slot. The 50 library entries are compiled/linked and ordered, but not all vendor APIs are runtime-exercised yet.

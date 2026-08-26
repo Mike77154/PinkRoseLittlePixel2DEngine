@@ -1,0 +1,43 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=893644268 head='inventory' tail='items, title="Bag"' line=4 parent=0
+    - params = items, title="Bag"
+    - tag = inventory
+    - zorder = 42
+    - modal = True
+    [002] STMT id=1784522947 head='panel' tail='"Inventory" icon "bag.png" xpos 20 ypos 30 theme "dark"' line=5 parent=1
+      - pos_00 = "Inventory"
+      - title = "Inventory"
+      - icon = "bag.png"
+      - xpos = 20
+      - ypos = 30
+      - theme = "dark"
+      [003] HAS id=331558531 head='has' tail='vbox' line=6 parent=2
+      [004] STMT id=746103861 head='text' tail='title size 28 color "#ffeeaa"' line=7 parent=2
+        - pos_00 = title
+        - text = title
+        - size = 28
+        - color = "#ffeeaa"
+      [005] IF id=888373924 head='if' tail='len(items) > 0' line=8 parent=2
+        [006] FOR id=1046366877 head='for' tail='item in items' line=9 parent=5
+          [007] STMT id=59637149 head='text' tail='item size 18' line=10 parent=6
+            - pos_00 = item
+            - text = item
+            - size = 18
+      [008] ELSE id=352058832 head='else' tail='' line=11 parent=2
+        [009] STMT id=494207149 head='text' tail='"Empty" color "#999"' line=12 parent=8
+          - pos_00 = "Empty"
+          - text = "Empty"
+          - color = "#999"
+      [010] STMT id=1181919064 head='badge' tail='"NEW" xalign 1.0 yalign 0.0 size 20 pulse True' line=13 parent=2
+        - pos_00 = "NEW"
+        - label = "NEW"
+        - xalign = 1.0
+        - yalign = 0.0
+        - size = 20
+        - pulse = True
+  [011] STYLE id=1994039244 head='inv_text' tail='is text' line=15 parent=0
+    - is = text
+    [012] PROP id=946997850 head='color' tail='"#ffffff"' line=16 parent=11
+      - color = "#ffffff"
+    [013] PROP id=611462042 head='size' tail='18' line=17 parent=11
+      - size = 18

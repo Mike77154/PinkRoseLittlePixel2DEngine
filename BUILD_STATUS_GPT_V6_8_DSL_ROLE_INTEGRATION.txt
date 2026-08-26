@@ -1,0 +1,28 @@
+PinkRoseLittlePixel2DEngine v6.8 DSL ROLE INTEGRATION PASS
+
+Result:
+- Headless Linux smoke build passed.
+- GateCore added as linked C89 door/gate actuator runtime.
+- TLPTL added as vendored door/gate scripting language package.
+- Runtime bridge now publishes DSL role flags so no DSL remains role-less.
+- Skyhigh role locked as contextual Control Profile Language.
+- Nakama role locked as 2D camera creation/configuration DSL.
+- BVH/screenlang/lumi boundaries locked as HUD/screens/menus.
+- luvscript role locked as pickupables + inventory-use convenience layer.
+
+Build command:
+  ./build_headless_gcc.sh
+
+Smoke result:
+  PinkRoseLittlePixel2DEngine headless smoke OK.
+
+New docs:
+  docs_G2_V6_8_DSL_ROLE_INTEGRATION.md
+  VENDOR_DSL_MANIFEST.md
+  docs/README_DSL_SAMPLES.txt
+
+New sample scripts:
+  game/doors/demo_lab_door.tlptl
+  game/control/shoulder_control.skyhigh.dsl
+  game/cameras/main_follow.nakama
+  game/cutscenes/door_open.atln

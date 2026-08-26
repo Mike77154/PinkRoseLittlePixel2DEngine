@@ -1,0 +1,3 @@
+#include "droverb89_spriteverbs.h"
+void dro89_sprite_init(DRO89_SpriteAdapter*a,SpriteVerbs89*v,const char*d){if(!a)return;a->verbs=v;a->default_target=d;}
+int dro89_sprite_provider(void *user,const DRO89_Call *call){DRO89_SpriteAdapter*a;const char*target;const char*asset;if(!user||!call||call->macro_id!=DRO89_MACRO_SHOW||call->argc<1)return DRO89_PROVIDER_DECLINE;a=(DRO89_SpriteAdapter*)user;if(!a->verbs)return DRO89_PROVIDER_ERROR;if(call->argc>=2){target=call->argv[0];asset=call->argv[1];}else{target=a->default_target?a->default_target:"show";asset=call->argv[0];}return sv89_execute(a->verbs,target,"show",asset)?DRO89_PROVIDER_HANDLED:DRO89_PROVIDER_DECLINE;}

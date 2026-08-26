@@ -1,0 +1,22 @@
+PinkRoseLittlePixel2DEngine v6.18 DDSL2 WORD LAYER
+
+Build: PASS
+Command: ./build_headless_gcc.sh
+Result:
+PinkRoseLittlePixel2DEngine v6.18 DDSL2 word layer headless/profiler OK
+frames=240 seconds=0.020000 fps=12000.00 ms_frame=0.0833 rss_kb=4900
+projectiles=5 hits=0 pickups=1 preview=build/PinkRoseLittlePixel2DEngine_preview.ppm
+
+Main changes:
+- Added src/word_conditions.c
+- Added src/word_actions.c
+- DDSL2 condition layer now supports key_press/key_hold/key_release/key_none.
+- DDSL2 collision words: place_meeting dx dy, place_free dx dy.
+- DDSL2 platform/world words: ISOnFloor, ISonWall, ISonLeftWall, ISonRightWall.
+- DDSL2 frame/time words: time_every, frame_every, frame_gt, frame_lt.
+- Release-run fix: friction now uses ISOnFloor + no_horizontal_input.
+- Entity transforms now include gx2_transform2d and sync after movement/actions.
+
+Scope note:
+- GK/GKIN style words are currently hosted through runner AABB probes so DDSL2 can use the vocabulary now.
+- Full gk89/gkinv world-object bridging can be wired next without changing DDSL2 script syntax.

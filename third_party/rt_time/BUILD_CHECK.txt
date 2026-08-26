@@ -1,0 +1,16 @@
+Build verification performed in the container:
+
+1) Default CMake test build
+   cmake -S . -B build -DRT_TIME_BUILD_TESTS=ON
+   cmake --build build
+   ctest --test-dir build --output-on-failure
+
+   Result: PASS
+
+2) Strict warning build
+   cmake -S . -B build_strict -DRT_TIME_BUILD_TESTS=ON \
+         -DCMAKE_C_FLAGS='-std=gnu89 -Wall -Wextra -Werror -pedantic'
+   cmake --build build_strict
+   ctest --test-dir build_strict --output-on-failure
+
+   Result: PASS

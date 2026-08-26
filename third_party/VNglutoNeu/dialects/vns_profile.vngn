@@ -1,0 +1,10 @@
+bind statement "scene" => SCENE
+bind statement "display" => SHOW
+bind statement "option" => OPTION
+bind statement "label" => LABEL
+bind statement "jump" => JUMP
+bind statement "set_local" => SET_LOCAL
+bind statement "set_global" => SET_GLOBAL
+bind statement "set_persist" => SET_PERSIST
+bind statement "narrate" => NARRATE
+bind statement "say" => SAY

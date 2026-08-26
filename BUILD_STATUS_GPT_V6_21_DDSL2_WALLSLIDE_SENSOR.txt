@@ -1,0 +1,8 @@
+PinkRoseLittlePixel2DEngine v6.21 DDSL2 WALLSLIDE SENSOR
+- wallslide authored in DDSL2 via conditions + set_vy
+- no genre-specific wallslide guard added
+- sensor words: ISOnFloor, ISOffFloor, ISonWall, ISonLeftWall, ISonRightWall
+- keyoralias remains generic: key_hold_keyoralias
+- GKIN/GK89 sensors cached once per entity/frame to avoid per-rule rebuilds
+- build_headless_gcc.sh PASS
+- benchmark: frames=240 seconds=0.140000 fps=1714.29 ms_frame=0.5833 rss_kb=14852 gkin_queries=720 fallback=0

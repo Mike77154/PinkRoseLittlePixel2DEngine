@@ -1,0 +1,54 @@
+SCREEN hud(player_hp, max_hp, notifications)
+  SET params = player_hp, max_hp, notifications
+  SET tag = hud
+  SET zorder = 100
+  CREATE frame
+    SET xpos = 16
+    SET ypos = 16
+    SET background = "hud_frame.png"
+    CREATE vbox
+      SET spacing = 6
+      CREATE text
+        SET pos_00 = "HP"
+        SET text = "HP"
+        SET size = 18
+        SET color = "#ffeeee"
+      END text
+      CREATE bar
+        SET value = player_hp
+        SET range = max_hp
+        SET xsize = 220
+      END bar
+        CREATE text
+          SET pos_00 = "New message"
+          SET text = "New message"
+          SET color = "#ffee66"
+        END text
+      USE mini_inventory
+        SET target = mini_inventory(player_hp)
+        CREATE textbutton
+          SET pos_00 = "Open"
+          SET text = "Open"
+          SET action = open_inventory
+          ACTION textbutton -> open_inventory
+        END textbutton
+    END vbox
+  END frame
+END_SCREEN hud
+SCREEN mini_inventory(seed)
+  SET params = seed
+  CREATE hbox
+    SET spacing = 4
+    CREATE text
+      SET pos_00 = "Bag"
+      SET text = "Bag"
+      SET size = 16
+    END text
+    CREATE textbutton
+      SET pos_00 = "Use"
+      SET text = "Use"
+      SET action = use_selected
+      ACTION textbutton -> use_selected
+    END textbutton
+  END hbox
+END_SCREEN mini_inventory

@@ -1,0 +1,30 @@
+PinkRoseLittlePixel2DEngine v6.43 validation
+
+Clean build: PASS
+1000-frame smoke: PASS
+  projectiles=9 hits=0 pickups=1
+  visual_attach foot_error_px=0
+
+Visual modes:
+  withsprite PASS
+  withoutsprite PASS
+  INI hot reload withsprite -> withoutsprite PASS
+
+Charged buster audit:
+  small=2 medium=1 big=1 total=4 charge=0 PASS
+
+GraphicsScale89:
+  strict C89 -pedantic-errors -Wall -Wextra -Werror PASS
+  ASan+UBSan PASS
+  prohibited token scan on active include/src/tests: clean
+
+Integrated scale probes:
+  baseline visual debug box: 98x106 screen pixels
+  graphic_scale_percent 200: 196x212, foot_error_px=0 PASS
+  graphic_size 96 64: 192x128 at 2x render/camera ratio, foot_error_px=0 PASS
+
+DDSL2 tutorial restored SHA-256:
+  038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Known pre-existing baseline note:
+  Nakama camera vendor still lacks nkd_build.h and is skipped by the existing build script.

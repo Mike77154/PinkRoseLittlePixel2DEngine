@@ -1,0 +1,18 @@
+PinkRoseLittlePixel2DEngine v6.7 KEY EVENT ARGS
+
+Validation performed:
+
+bash build_linux_smoke.sh
+  OK
+
+./build/PinkRoseLittlePixel2DEngine_headless --no-save --test-projectiles --frames 140 --preview build/v67_proj.ppm
+  OK
+  PinkRoseLittlePixel2DEngine projectile regression: spawned=7 hits=6 owner_ignored=0
+
+./build/PinkRoseLittlePixel2DEngine_headless --no-save --frames 600 --preview build/v67_soak.ppm
+  OK
+
+No DDSL2 parse errors from player_control.ddsl2 after migration to:
+  key_press F
+  key_hold LEFT
+  key_release any / * supported

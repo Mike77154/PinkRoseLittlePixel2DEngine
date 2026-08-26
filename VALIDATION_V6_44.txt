@@ -1,0 +1,38 @@
+PinkRoseLittlePixel2DEngine v6.44 AUDIO + TEXT STACK
+
+Full smoke:
+- 240 frames PASS
+- projectiles=9 hits=0 pickups=1
+- gx2d_writes=1394 ddsl_emits=914
+- fluidum=15/15
+- sprite tiling and visual foot anchor unchanged
+- audio_stack ready, 14 consoles
+- text_stack ready, UI/overlay routed through service
+
+Longer parity:
+- 1000 frames PASS
+- projectiles=9 hits=0 pickups=1
+- gx2d_writes=4434 ddsl_emits=2434
+
+Audio audit:
+- ui_beep resolved + WAV decoded
+- play_success=1
+- recursive graph rendered 12 service blocks
+
+Text audit:
+- direct draw PASS
+- DroVerb show text PASS
+- fallback framebuffer output PASS
+
+DDSL probe:
+- ui_sound ui_beep -> play 1/1
+- show text HELLO_AUDIO_TEXT -> show_calls=1
+- actor_motion.ddsl2 restored SHA-256 038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Sanitizers:
+- focused audio+text ASan/UBSan harness PASS
+
+Goldie upstream:
+- null PASS
+- WAV PASS
+- Matryoshka PASS

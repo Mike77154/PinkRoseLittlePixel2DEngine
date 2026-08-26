@@ -1,0 +1,30 @@
+PinkRoseLittlePixel2DEngine v6.35 SPRITE RENDER FIX VALIDATION
+============================================
+
+Clean C89 engine build: PASS
+Frame-1 real GFO sprite render: PASS
+- x_hero, zero_hero, x_drone, pickup_health, pickup_weapon, wall_ext render as distinct images
+- renderer uses SpriteAsset89 -> imgcc0 0.6 -> engine framebuffer
+
+240-frame gameplay smoke: PASS
+projectiles=9 hits=0 pickups=1
+gx2d_writes=1394 ddsl_emits=914
+fluidum=15/15
+
+6000-frame stress: PASS
+projectiles=9 hits=0 pickups=1
+gx2d_writes=24434 ddsl_emits=12434
+fluidum=15/15
+sprite_stack ready=1 routes=14 assets=7 players=11
+
+ASan + UBSan engine, 6000 frames: PASS / status 0
+
+Sprite stack existing end-to-end test: PASS
+AssetRoute89 logical name -> SpriteVerbs89 -> SpriteAsset89 -> imgcc0 -> software render
+
+v6.35 fixes:
+1. installs a real SpriteAsset89 render provider in the engine
+2. binds GFO sprite declarations to live entity sprite players
+3. fixes multi-source imgcc0 handles in SpriteAsset89 v0.1.1 adapter
+4. releases players when entities deactivate
+5. ticks sprite animation independent of UI readiness

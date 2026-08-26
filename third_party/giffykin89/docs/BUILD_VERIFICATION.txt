@@ -1,0 +1,28 @@
+GK89 v0.2.0 build verification
+
+Compiler command used by Makefile:
+cc -std=c89 -pedantic -Wall -Wextra -I../include
+
+Verified locally with:
+make clean
+make
+./example_gamemaker_style
+./example_construct_style
+./example_general_style
+./example_v02_probe
+./example_v02_tilemap
+./example_v02_filters
+
+Static policy scan:
+- no malloc(
+- no free(
+- no realloc(
+- no float
+- no double
+- no C++ line comments in include/src/examples
+
+Known scope:
+- default backend is AABB/fixed-point
+- no pixel-perfect masks
+- no true rotated SAT polygon solver yet
+- slopes are semantic flags/placeholders unless the host engine supplies a slope resolver

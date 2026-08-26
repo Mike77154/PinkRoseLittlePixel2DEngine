@@ -1,0 +1,6 @@
+# BVH role: HUD bars only.
+hud main
+  bar active_hp 12 12 128 8
+  bar weapon_energy 12 24 128 6
+  text fps 500 12
+end

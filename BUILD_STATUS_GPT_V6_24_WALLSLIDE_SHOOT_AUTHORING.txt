@@ -1,0 +1,10 @@
+PinkRoseLittlePixel2DEngine v6.24 WALLSLIDE SHOOT AUTHORING
+
+Patch scope:
+- Keep wallslide/walljump as DDSL2 authoring.
+- Do not use special wallslide/walljump builtins.
+- Move generic shoot rule after wallslide-facing rules so shots fire away from wall.
+
+Expected rule behavior:
+- ISWallSliding + ISonLeftWall => face 1, then shoot projectile uses right-facing direction.
+- ISWallSliding + ISonRightWall => face -1, then shoot projectile uses left-facing direction.

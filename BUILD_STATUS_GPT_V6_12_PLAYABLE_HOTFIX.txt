@@ -1,0 +1,40 @@
+PinkRoseLittlePixel2DEngine v6.12 PLAYABLE HOTFIX - GPT
+
+Root cause reported by Miguel:
+- Only left/right movement worked.
+- Jump did not trigger reliably.
+- Buster shot was not visible/debuggable.
+- Projectile hitbox was not visible in P/HBX debug.
+- Wall-slide/wall-kick could not be tested.
+
+Fixes applied:
+1. Added runtime MMX control guard in src/prlp2d_runner.c.
+   - DDSL2 remains the authoring layer.
+   - The guard guarantees Space jump/wall-kick, F buster shot, Q saber/parry, P hitbox debug, I vision debug.
+   - This prevents playable controls from silently failing when probes/cooldowns/key-release chains are too strict.
+
+2. Fixed projectile visibility.
+   - shoot_projectile now spawns both:
+     a) PBB2D formal projectile for projectile-core collision accounting.
+     b) visible ECS/GFO projectile with combat/mmx_projectile.hbx for on-screen/debug hitbox testing.
+
+3. Fixed projectile_step.ddsl2 parser error.
+   - Replaced unsupported `life -= 1` with `life = life - 1`.
+
+4. Reduced self-hit risk.
+   - Buster projectile now spawns farther in front of the active character and respects facing.
+
+Validation:
+- ./build_headless_gcc.sh PASS
+- ./build/PinkRoseLittlePixel2DEngine_headless --root game --frames 120 --preview build/test_projectiles3.ppm --test-projectiles PASS
+- Projectile regression produced visible ECS/HBX projectile loads and PBB2D spawned/hit counters.
+
+Controls after hotfix:
+- A/D or arrows: move
+- Space: jump; wall-kick if touching wall
+- Shift: dash via DDSL2
+- F: buster shot; visible projectile + HBX bullet
+- Q: saber/parry HBX
+- P: hitbox debug toggle
+- I: vision debug toggle
+- Tab: switch X/Zero

@@ -1,0 +1,40 @@
+PinkRoseLittlePixel2DEngine V6.2 GPT Upgrade Pack Integration
+
+Status: OK
+
+Vendor policy:
+- All new libs are vendored under third_party/ untouched.
+- Engine integration is done through src/prlp2d_upgrade_pack_bridge.h/.c and runner hooks.
+
+Verified commands:
+- bash build_linux_smoke.sh
+- ./build/PinkRoseLittlePixel2DEngine_headless --no-save --test-projectiles --frames 140 --preview build/projectile_regression_upgrade_pack.ppm
+- ./build/PinkRoseLittlePixel2DEngine_headless --no-save --frames 600 --preview build/soak_upgrade_pack.ppm
+
+Observed results:
+- G2 upgrade pack bridge ready
+- PinkRoseLittlePixel2DEngine headless smoke OK.
+- PinkRoseLittlePixel2DEngine projectile regression: spawned=7 hits=5 owner_ignored=0
+- No warnings/errors observed in final build/test logs.
+
+Vendored libs:
+- gscreen89
+- screenlang
+- gmenu89
+- lumi_script
+- luvscript
+- gkinv
+- pbb_item_system
+- pbb2d / 2D_projectboltbullet
+- giffy_vision2d / gv2d
+
+Vendor unchanged diff check:
+- gscreen vendor unchanged: OK
+- screenlang vendor unchanged: OK
+- gmenu89 vendor unchanged: OK
+- lumi_script vendor unchanged: OK
+- luvscript vendor unchanged: OK
+- gkinv vendor unchanged: OK
+- pbb_item_system vendor unchanged: OK
+- pbb2d vendor unchanged: OK
+- gv2d vendor unchanged: OK

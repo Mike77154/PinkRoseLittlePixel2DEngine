@@ -1,0 +1,6 @@
+PinkRoseLittlePixel2DEngine v6.35 SPRITE RENDER FIX headless/profiler OK
+frames=6000 seconds=9.165384 fps=654.64 ms_frame=1.5276 rss_kb=20952
+projectiles=9 hits=0 pickups=1 preview=build/v635_6000.ppm
+official: rpyl=1 ddsl2=1 fpi=1 fpi_ticks=429 gkin_queries=18000 gkin_fallback=0 gx2d_writes=24434 ddsl_emits=12434 ddsl_rules=26 ddsl_src=1651 keyoralias_generic=1
+fluidum: ready=1 services=15/15 status=fluidum 15/15 | actor=1 eq=1 vars=1 condor=1 thing=isolated gbar=v03+v04 thing_identity=isolated
+sprite_stack: ready=1 routes=14 assets=7 players=11

@@ -1,0 +1,20 @@
+PinkRoseLittlePixel2DEngine V5.7 HUD Layer
+
+Status:
+- BigVaderHudder vendored under third_party/BigVaderHudder_dsl.
+- gbar89 vendored under third_party/gbar89_agnostic.
+- Engine still keeps all previous V5.6 libraries.
+- BVH HUD files load with load_hud/hud/bvh commands.
+- gbar89 renders bar nodes through visual_stack2d callbacks.
+- HUD remains passive: it does not touch world2d, giffy_phys2d, collision, input, or movement authority.
+
+Smoke test:
+./build_linux_smoke.sh
+
+Observed log:
+IMGCC0 sprite loaded: spr_player_ext <- assets/sprites/player_ext.png [PNG] 16x16 frames=1
+IMGCC0 sprite loaded: spr_zombie_ext <- assets/sprites/zombie_ext.gif [GIF] 64x16 frames=4
+IMGCC0 sprite loaded: spr_wall_ext <- assets/sprites/wall_ext.bmp [BMP] 16x16 frames=1
+GravScript physics profile loaded
+BVH HUD profile loaded
+PinkRoseLittlePixel2DEngine headless smoke OK.

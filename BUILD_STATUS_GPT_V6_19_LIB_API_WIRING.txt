@@ -1,0 +1,13 @@
+PinkRoseLittlePixel2DEngine v6.19 LIB API WIRING
+
+Build/smoke Linux: PASS
+
+Command:
+  gcc @build/obj/objects_linux.txt -lm -o build/PinkRoseLittlePixel2DEngine_headless
+  build/PinkRoseLittlePixel2DEngine_headless --headless --root game --frames 6000 --preview build/v619_preview.ppm
+
+Result:
+  PinkRoseLittlePixel2DEngine v6.19 LIB API wiring headless/profiler OK
+  frames=6000 seconds=1.540000 fps=3896.10 ms_frame=0.2567 rss_kb=14504
+  projectiles=5 hits=0 pickups=0 preview=build/v619_preview.ppm
+  official: rpyl=1 ddsl2=1 fpi=1 fpi_ticks=429 gkin_queries=48000 gkin_fallback=0 gx2d_writes=24525 ddsl_emits=12525 ddsl_rules=17 ddsl_src=826

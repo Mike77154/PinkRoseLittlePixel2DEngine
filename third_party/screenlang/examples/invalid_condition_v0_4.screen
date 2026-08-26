@@ -1,0 +1,4 @@
+# Should fail with --renpy-subset: complex Python-style expression.
+screen bad_condition:
+    if inventory[item].durability > 10:
+        text "Too complex"

@@ -1,0 +1,23 @@
+[door mansion_east]
+to="east_hall"
+locked=true
+key="armor_key"
+video="doors/wood_01.avi"
+
+use:
+if not has(key):
+@block
+(sfx "locked")
+(text "Está cerrada con llave.")
+
+if has(key):
+!unlock
+!play_anim open
+!open
+@freeze_player
+@fade_out
+(video video)
+(room to)
+@load
+@fade_in
+@release_player

@@ -1,0 +1,14 @@
+[workflow release_gate]
+required_flag="qa_passed"
+message_ok="Build autorizado para despliegue"
+message_fail="Falta aprobar QA"
+
+evaluate:
+if not flag(required_flag):
+@block
+(text message_fail)
+
+if flag(required_flag):
+@allow
+(text message_ok)
+@set_flag release_ready true

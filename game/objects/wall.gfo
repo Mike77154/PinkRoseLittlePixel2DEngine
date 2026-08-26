@@ -1,0 +1,7 @@
+object wall
+kind solid
+sprite assets/sprites/wall_ext.bmp
+sprite_mode tile
+w 16
+h 16
+solid 1

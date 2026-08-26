@@ -1,0 +1,4 @@
+# LuvScript role: pickup effects / inventory wording.
+pickup heal amount -> active.hp += amount clamp active.max_hp
+pickup weapon amount -> active.weapon += amount clamp active.weapon_max
+pickup heart amount -> active.max_hp += amount active.hp = active.max_hp

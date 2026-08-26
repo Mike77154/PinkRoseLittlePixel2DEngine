@@ -1,0 +1,33 @@
+include "lib/policies.tlptl"
+
+[preset audit]
+use:
+@trace audit use
+
+[gate deploy_gate]
+use_preset="audit"
+
+use:
+always:
+@emit precheck
+
+precheck:
+if missing("ticket_id"):
+@deny
+(text "ticket_id required")
+@halt
+
+if ticket_id starts_with CHG-:
+@emit approve
+@halt
+
+otherwise:
+@deny
+(text "ticket_id must start with CHG-")
+@halt
+
+approve:
+always:
+@set_var "status" approved
+@set_flag approved true
+@accept

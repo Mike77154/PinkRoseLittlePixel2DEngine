@@ -1,0 +1,8 @@
+{
+  "$GMProject": "v1",
+  "%Name": "sample_project_strict",
+  "resources": [
+    {"id": {"name": "rm_good", "path": "rooms/rm_good/rm_good.yy"}},
+    {"id": {"name": "rm_bad",  "path": "rooms/rm_bad/rm_bad.yy"}}
+  ]
+}

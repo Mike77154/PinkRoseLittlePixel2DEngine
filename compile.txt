@@ -1,0 +1,17 @@
+cd /d/MSYS2Portable/App/projects/PinkRoseLittlePixel2DEngine_v5
+cd /d/MSYS2Portable/App/projects/giffany_game_editor_2d
+cd /d/MSYS2Portable/App/projects/monika_blank3d_orchestrated_final
+./build_msys2_mingw32.sh
+./build_win32_mingw.bat
+
+make -C inhouse_teamlibs/oeaf BACKEND=sdl2 build-config
+make BACKEND=sdl2
+
+find . -name '*.o' -delete
+find . -name '*.a' -delete
+rm -rf build
+rm -rf inhouse_teamlibs/api-telecom/build
+rm -rf inhouse_teamlibs/glk/build
+rm -rf inhouse_teamlibs/libgfs/build
+rm -rf inhouse_teamlibs/rpyl/build
+rm -rf inhouse_teamlibs/oeaf/build

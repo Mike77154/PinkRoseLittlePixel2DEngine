@@ -1,0 +1,19 @@
+PinkRoseLittlePixel2DEngine v6.13 MMX Physics + Performance Hotfix
+
+Status: PASS
+
+Validated commands:
+  ./build_headless_gcc.sh
+  build/PinkRoseLittlePixel2DEngine_headless --root game --frames 600 --preview build/v613_soak.ppm --test-projectiles
+
+Main fixes:
+  - Disabled Phys2D smoothing for player/zero platformer movement.
+  - Added C89 platformer gravity/fall clamp guard.
+  - Removed per-frame projectile DDSL2 file parsing.
+  - Added C89 projectile life/out-of-bounds guard.
+  - Cached GFO load_script() migrated DDSL2 sources.
+
+Notes:
+  - DDSL2 remains the authoring layer for player movement.
+  - C89 runtime guard prevents infinite upward drift / no-gravity failure.
+  - FPI, BVH, HBX, LUMI, RPYL, LuvScript, TLPTL and other DSL assets remain included.

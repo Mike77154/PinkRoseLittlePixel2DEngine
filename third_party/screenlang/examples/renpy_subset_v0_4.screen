@@ -1,0 +1,28 @@
+# ScreenLang RenPy Subset v0.4 smoke example.
+# Portable Ren'Py-like screen: declarative UI, symbolic actions, no Python statements.
+
+screen hud(player_hp, max_hp, has_weapon, page) tag hud zorder 100 modal False:
+    default page = "status"
+    on "show" action SetScreenVariable("page","status")
+    frame xpos 16 ypos 16 background "#0008" padding 12:
+        vbox spacing 6:
+            text "HP" size 18 color "#ffeeee"
+            text "HP: [player_hp]" size 16 color "#ffffff"
+            bar value player_hp range max_hp xsize 220 released NullAction()
+            if has_weapon:
+                text "Armed" color "#aaffaa"
+            if player_hp < 20:
+                text "Danger" color "#ff4444"
+            textbutton "Inventory" action ShowMenu("inventory") xsize 180
+            imagebutton auto "gui/menu_%s.png" action ShowMenu("preferences")
+            button action Return(page):
+                text "Select" size 16
+            add "gui/portrait.png" xpos 240 ypos 0
+            null width 10 height 4
+    use inventory_panel id inv as inv_screen
+
+screen inventory_panel:
+    frame background "#111c" padding 8:
+        hbox spacing 4:
+            text "Bag" size 16
+            textbutton "Back" action Return()

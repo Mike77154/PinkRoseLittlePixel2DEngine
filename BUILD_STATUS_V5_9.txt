@@ -1,0 +1,17 @@
+PinkRoseLittlePixel2DEngine V5.9 HBX Combat Boxes Layer
+
+Base: V5.8 TimeClocker + HUD Layer
+Added: hbx_c89_fixedpoint vendored under third_party/hbx
+Removed libs: none
+
+Verified in this environment:
+- Linux/headless build passes.
+- Mixed image codecs still load.
+- GravScript profile still loads.
+- BVH HUD profile still loads.
+- HBX combat profiles load for player and zombie.
+- Preview generated at build/PinkRoseLittlePixel2DEngine_preview.ppm.
+
+Win32/MSYS2 build scripts were updated through shared includes/sources files:
+- includes_common.txt includes -Ithird_party/hbx
+- sources_common.txt includes third_party/hbx/hbx.c

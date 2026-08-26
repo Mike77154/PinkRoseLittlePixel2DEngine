@@ -1,0 +1,7 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=40837285 head='bad_python' tail='' line=2 parent=0
+    [002] PYTHON id=659475535 head='$' tail='renpy.notify("not portable")' line=3 parent=1
+    [003] STMT id=1668120900 head='frame' tail='' line=4 parent=1
+      [004] STMT id=1743544676 head='text' tail='"Bad"' line=5 parent=3
+        - pos_00 = "Bad"
+        - text = "Bad"

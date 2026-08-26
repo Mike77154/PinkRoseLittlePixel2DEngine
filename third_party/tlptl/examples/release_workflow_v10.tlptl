@@ -1,0 +1,29 @@
+[gate release_gate]
+use:
+if environment != prod:
+@deny
+(text "Only prod can release")
+@halt
+
+if build_number < 100:
+@deny
+(text "Build too low")
+@halt
+
+always:
+@emit checks
+
+checks:
+if ticket_id starts_with CHG-:
+@set_flag approved true
+@accept
+@halt
+
+if ticket_id starts_with HOTFIX-:
+@set_flag approved true
+@accept
+@halt
+
+otherwise:
+@deny
+(text "ticket_id must start with CHG- or HOTFIX-")

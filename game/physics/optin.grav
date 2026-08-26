@@ -1,0 +1,3 @@
+# GravScript role: named physics constants. DDSL2 opts into each effect.
+gravity platformer 0.42
+max_fall platformer 7.20

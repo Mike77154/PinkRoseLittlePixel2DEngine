@@ -1,0 +1,12 @@
+object zero
+kind actor
+sprite assets/sprites/zero_hero.png
+x 96
+y 260
+w 16
+h 24
+hp 32
+max_hp 32
+solid 0
+control 0
+script scripts/actor_motion.ddsl2

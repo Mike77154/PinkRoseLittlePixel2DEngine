@@ -1,0 +1,100 @@
+# DDSL2 v6.25 role: rules. Classic if/then, no genre-specific C guard.
+# Conditions:
+#   key_hold KEY_OR_ALIAS
+#   key_press KEY_OR_ALIAS
+#   key_release KEY_OR_ALIAS
+#   key_hold/key_press/key_release/key_none KEY_OR_ALIAS
+#   place_meeting dx dy / place_free dx dy
+#   ISOnFloor / ISOffFloor / ISonWall / ISonLeftWall / ISonRightWall
+#   ISWallSliding / no_horizontal_input / horizontal_input
+# Actions are generic engine verbs: accel_x, jump, wall_jump, dash, dash_step,
+# gravity, friction_ground, friction_air, set_vy, shoot, face, toggle_hitboxes.
+# Wallslide is NOT hardcoded: it is authored below as conditions + mark_wallslide + set_vy.
+# Walljump is gated by ISWallSliding, so touching a wall alone is not enough.
+# v6.24 detail: shooting is intentionally evaluated AFTER wallslide facing rules.
+# That lets Mega Man X-style wallslide shots fire away from the wall.
+
+profile actor
+  enable gravity 1
+  enable friction_ground 1
+  enable friction_air 0
+  enable wall_slide 1
+  enable wall_jump 1
+  enable dash 1
+  enable smoothing 0
+  gravity 0.42
+  accel_ground 0.62
+  accel_air 0.34
+  max_run 3.60
+  friction_ground 0.64
+  friction_air 0.02
+  jump_speed -7.80
+  max_fall 7.20
+  wall_slide_speed 1.60
+  wall_jump_x 4.10
+  wall_jump_y -7.50
+  dash_speed 5.80
+  dash_frames 10
+  shoot_speed 7.50
+  shoot_cooldown 9
+  buster_medium_frames 90
+  buster_big_frames 138
+  buster_small_size 8 8
+  buster_medium_size 16 16
+  buster_big_size 24 32
+end
+
+# Movement aliases come from Skyhigh, but literal keys still work too.
+if key_hold left and place_free -1 0 then accel_x -1
+if key_hold right and place_free 1 0 then accel_x 1
+if key_hold left then face -1
+if key_hold right then face 1
+
+# One-shot controls. Floor jump is independent; wall_jump is intentionally later,
+# after the wallslide rules have had a chance to mark ISWallSliding.
+if key_press jump and ISOnFloor then jump
+if key_press dash then dash
+if key_press switch_actor then switch_actor
+if key_press P then toggle_hitboxes
+
+# Per-frame opt-in physics: these are explicitly script-authored.
+if key_hold walkleft then dash_step
+if key_hold walkright then dash_step
+if not_moving then dash_step
+if ISOffFloor then gravity
+
+# Wallslide authored in DDSL2, not as a special engine guard:
+# left wall requires holding into the left wall; right wall requires holding into the right wall.
+# mark_wallslide creates the derived state used by wall_jump.
+if ISonLeftWall and ISOffFloor and key_hold walkleft then mark_wallslide
+if ISonRightWall and ISOffFloor and key_hold walkright then mark_wallslide
+
+# While wallsliding, face AWAY from the wall like Mega Man X:
+# left wall -> face right, right wall -> face left. These rules intentionally
+# live after the normal key_hold face rules so wallslide orientation wins.
+if ISWallSliding and ISonLeftWall then face 1
+if ISWallSliding and ISonRightWall then face -1
+
+# Buster / shooting is placed AFTER wallslide-facing so projectiles spawn toward open space,
+# not into the wall. This keeps shooting generic; no builtin wallslide/walljump is used.
+# Tap/press fires normal yellow lemons. Holding charges; releasing after thresholds
+# fires a green medium shot (>1.5s / 90f) or light-blue big shot (>2.3s / 138f),
+# then resets back to normal lemons until the charge thresholds are reached again.
+# Press still allows normal lemons while you tap/fire normally.
+if key_press shoot then shoot_buster_small
+
+# Holding charges continuously. On release, ALWAYS emit exactly one release shot
+# using the charge tier reached at that moment, even if a lemon was fired on press.
+if key_hold shoot then buster_charge
+if key_release shoot and buster_charge_frames > 137 then release_buster_big
+if key_release shoot and buster_charge_frames > 89 and buster_charge_frames < 138 then release_buster_medium
+if key_release shoot and buster_charge_frames < 90 then release_buster_small
+if key_release shoot then reset_buster_charge
+
+# The vy condition prevents the rule from slowing upward jumps.
+if ISWallSliding and vy > 1.60 then set_vy 1.60
+# Mega Man X-style rule: walljump only exists while the actor is wallsliding.
+if key_press jump and ISWallSliding then wall_jump
+
+if ISOnFloor and no_horizontal_input then friction_ground
+if ISOffFloor then friction_air

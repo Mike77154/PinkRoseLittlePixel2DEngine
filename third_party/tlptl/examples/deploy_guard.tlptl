@@ -1,0 +1,25 @@
+[preset qa_policy]
+required_flag="qa_passed"
+message_fail="QA no aprobó el release"
+message_ok="Release autorizado"
+
+evaluate:
+if not flag(required_flag):
+@deny
+(text message_fail)
+
+if flag(required_flag):
+@allow
+(text message_ok)
+
+[workflow deploy_guard]
+use_preset="qa_policy"
+environment="prod"
+rollout="blue-green"
+
+evaluate:
+if eq(environment, prod):
+@set_flag prod_release true
+
+if neq(rollout, canary):
+@set_flag full_rollout true

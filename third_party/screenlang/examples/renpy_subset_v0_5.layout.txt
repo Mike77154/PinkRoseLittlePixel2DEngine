@@ -1,0 +1,11 @@
+layout.box node=6 parent=-1 kind=hud x=0 y=0 w=640 h=480
+layout.box node=9 parent=0 kind=frame x=8 y=8 w=320 h=180
+layout.box node=10 parent=1 kind=vbox x=16 y=16 w=304 h=108
+layout.box node=11 parent=2 kind=text x=16 y=16 w=80 h=20
+layout.box node=13 parent=2 kind=text x=16 y=40 w=80 h=20
+layout.box node=15 parent=2 kind=text x=16 y=40 w=80 h=20
+layout.box node=17 parent=2 kind=text x=16 y=40 w=80 h=20
+layout.box node=19 parent=2 kind=text x=16 y=40 w=80 h=20
+layout.box node=20 parent=2 kind=textbutton x=16 y=40 w=120 h=28
+layout.box node=21 parent=2 kind=textbutton x=16 y=72 w=120 h=28
+layout.box node=22 parent=2 kind=bar x=16 y=104 w=220 h=20

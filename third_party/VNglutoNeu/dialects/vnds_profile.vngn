@@ -1,0 +1,12 @@
+bind statement "bgload" => BACKGROUND
+bind statement "setimg" => SPRITE
+bind statement "text" => SAY
+bind statement "choice" => CHOICE
+bind statement "music" => BGM
+bind statement "sound" => SFX
+bind statement "label" => LABEL
+bind statement "jump" => JUMP
+bind statement "if" => IF
+bind statement "fi" => ENDIF
+bind statement "var" => SET
+bind statement "flag" => FLAG

@@ -1,0 +1,2 @@
+scene { viewport 320 240 camera main perspective 70 1 256 pos main 0 2 -10 lookat main 0 0 0 }
+tick { yaw main 2 move main 0 0 1/10 }

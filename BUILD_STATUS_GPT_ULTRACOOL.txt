@@ -1,0 +1,33 @@
+PinkRoseLittlePixel2DEngine V6.1 FIXED -> GPT ULTRACOOL V2 PASS
+
+Base reviewed:
+  PinkRoseLittlePixel2DEngine_v6_1_projectile_FIXED.zip
+
+Build/smoke status: OK
+Command:
+  ./build_linux_smoke.sh
+Observed:
+  PinkRoseLittlePixel2DEngine headless smoke OK. Preview: build/PinkRoseLittlePixel2DEngine_preview.ppm
+
+Projectile regression status: OK
+Command:
+  ./build/PinkRoseLittlePixel2DEngine_headless --no-save --test-projectiles --frames 140 --preview build/projectile_regression_after_lifecycle.ppm
+Observed:
+  PinkRoseLittlePixel2DEngine projectile regression: spawned=7 hits=5 owner_ignored=0
+  PinkRoseLittlePixel2DEngine headless smoke OK.
+
+Long FPI damage soak status: OK
+Command:
+  ./build/PinkRoseLittlePixel2DEngine_headless --no-save --frames 600 --preview build/fpi_600_after_lifecycle.ppm
+Observed:
+  reset_count=0 for "Player health empty" in the run log.
+
+Main extra fixes after your projectile patch:
+  1. prlp2d_destroy_entity_soft() now clears per-entity vars, clears NUMSYS owner values, clears stale ddsl_self, and calls ecs_entity_destroy().
+  2. GFO invokers/handlers/DDSL blocks validate ECS handles before touching components.
+  3. FPI hurtplayer respects player invulnerability and has a small per-FPI-slot cooldown.
+  4. Risky runner sprintf calls were replaced with bounded PRLP2D_SNPRINTF paths.
+  5. Projectile regression now requires at least 5 spawns and 5 hits.
+
+Compiler warning status:
+  No GCC warnings found in the current runner build log.

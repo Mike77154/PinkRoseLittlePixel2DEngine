@@ -1,0 +1,12 @@
+PinkRoseLittlePixel2DEngine V5.5 GK89 Command Layer
+
+Verified in sandbox:
+- ./build_linux_smoke.sh
+- imgcc0 PNG/GIF/BMP assets loaded
+- GravScript profile loaded
+- giffykin89 vendored and linked from source
+- headless preview generated
+
+Win32/MSYS2:
+- build_msys2_mingw32.sh and build_win32_mingw32.bat use the same includes_common.txt/sources_common.txt additions.
+- No external codec DLLs are required.

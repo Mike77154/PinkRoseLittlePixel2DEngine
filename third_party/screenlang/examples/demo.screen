@@ -1,0 +1,17 @@
+# Standalone screenlang DSL demo.
+# This file is not tied to Ren'Py or rpyfront; it is only indentation + registry metadata.
+
+screen inventory(items, title="Bag") tag inventory zorder 42 modal True:
+    panel "Inventory" icon "bag.png" xpos 20 ypos 30 theme "dark":
+        has vbox
+        text title size 28 color "#ffeeaa"
+        if len(items) > 0:
+            for item in items:
+                text item size 18
+        else:
+            text "Empty" color "#999"
+        badge "NEW" xalign 1.0 yalign 0.0 size 20 pulse True
+
+style inv_text is text:
+    color = "#ffffff"
+    size = 18

@@ -1,0 +1,39 @@
+============================================================
+room: /mnt/data/sample_project_strict/rooms/rm_bad/rm_bad.yy
+instances parsed/visual-order-count: 2 / 2
+creation-order style emitted: instanceCreationOrder
+creation-order entries in source yy: 3
+stale source order entries dropped while repairing: 1
+inheritCreationOrder in source: true
+room creationCodeFile: ${project_dir}/rooms/rm_bad/RoomCreationCode.gml
+room creationCodeFile resolved exists: no
+room inheritCode: false
+room path used in instanceCreationOrder objects: rooms/rm_bad/rm_bad.yy
+
+creation order after sync:
+  1. inst_missing_code
+  2. inst_binary_ref
+
+instance metadata audit (heuristic):
+- inst_missing_code
+  visual-index: 0
+  raw-id: <missing>
+  creation-meta: present
+  hasCreationCode flag: present
+  guessed instance creation code file exists: no
+  pre-meta: none detected
+- inst_binary_ref
+  visual-index: 1
+  raw-id: <missing>
+  creation-meta: present
+  creationCodeFile: ${project_dir}/rooms/rm_bad/InstanceCreationCode_inst_binary_ref.gml
+  creationCodeFile exists: yes
+  pre-meta: present
+
+strict filesystem/meta validation:
+  [warn] room creation-order: source creation order had 1 stale or dangling entries repaired during sync
+  [error] room creationCodeFile: referenced file missing -> /mnt/data/sample_project_strict/rooms/rm_bad/RoomCreationCode.gml
+  [error] instance inst_missing_code: referenced file missing -> /mnt/data/sample_project_strict/rooms/rm_bad/InstanceCreationCode_inst_missing_code.gml
+  [error] instance inst_binary_ref: referenced file looks binary or contains NUL bytes -> /mnt/data/sample_project_strict/rooms/rm_bad/InstanceCreationCode_inst_binary_ref.gml
+  [warn] instance inst_binary_ref: preCreationCode/pre_creation_code field present without non-empty variable override arrays
+

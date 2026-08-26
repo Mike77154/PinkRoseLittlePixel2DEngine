@@ -1,0 +1,5 @@
+style hud_text props=2
+  style.prop color="#ccffcc"
+  style.prop size=18
+style danger_text parent=hud_text props=1
+  style.prop color="#ff4444"

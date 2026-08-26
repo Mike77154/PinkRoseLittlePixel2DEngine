@@ -1,0 +1,28 @@
+transform pulse_button:
+    animation
+    on show:
+        alpha 0.0 zoom 1.0
+        linear 0.25 alpha 1.0
+    on hover, idle:
+        ease 0.20 zoom 1.1
+        easeout 0.20 zoom 1.0
+    on hide:
+        linear 0.20 alpha 0.0
+
+transform pickup_crystal:
+    alpha 1.0
+    parallel:
+        block:
+            easein 0.45 yoffset -8
+            easeout 0.45 yoffset 8
+            repeat
+    parallel:
+        linear 1.0 rotate 360
+        repeat
+
+image logo animated:
+    "logo_base.png"
+    pause 1.0
+    "logo_bw.png" with dissolve
+    pause 1.0
+    repeat

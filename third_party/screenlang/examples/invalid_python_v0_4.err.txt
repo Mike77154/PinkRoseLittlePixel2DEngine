@@ -1,0 +1,1 @@
+error:3:4: python statements are disabled in ScreenLang RenPy Subset v0.5

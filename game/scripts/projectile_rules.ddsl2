@@ -1,0 +1,6 @@
+# DDSL2 role: projectile life. Generic: lifetime + bounds + hitbox.
+profile projectile
+  lifetime 70
+  bounds_kill -32 -32 704 420
+  damage 2
+end

@@ -1,0 +1,6 @@
+[000] ROOT id=1622365980 head='root' tail='' line=0 parent=-1
+  [001] SCREEN id=915802602 head='broken' tail='' line=1 parent=0
+    [002] STMT id=1904420719 head='frame' tail='' line=2 parent=1
+      [003] STMT id=656895175 head='text' tail='"oops"' line=3 parent=2
+        - pos_00 = "oops"
+        - text = "oops"

@@ -1,0 +1,64 @@
+PinkRoseLittlePixel2DEngine v6.38 DISPLAY SEXTET VALIDATION
+
+Six standalone vendor Makefiles:
+  GenWinConfigC89          PASS
+  GWinVrbs89               PASS
+  GeneralVideoConfigC89    PASS
+  GenVidVerbs89             PASS
+  GameplayScreenSizeC89    PASS
+  GmplySS89                 PASS
+
+Active sextet C/header forbidden scan:
+  malloc/calloc/realloc/free    0
+  double                        0
+  long long                     0
+  int64_t/uint64_t              0
+
+Cross-stack test:
+  PASS window=1280x720 video=320x180 camera=320x180 scene=1000x800 pos=680,620
+
+Cross-stack ASan+UBSan:
+  PASS
+
+Default engine smoke, 240 frames:
+  projectiles=9 hits=0 pickups=1
+  gx2d_writes=1394 ddsl_emits=914
+  fluidum=15/15
+  display window=960x540 video=640x360 output=960x540 camera=640x360 scene=640x360
+
+Engine normal stress, 3000 frames:
+  projectiles=9 hits=0 pickups=1
+  fpi_ticks=216 gkin_queries=9000
+  gx2d_writes=12434 ddsl_emits=6434
+  fluidum=15/15
+
+Independent video-resolution proof:
+  Video.Resolution only -> 320x180
+  resulting PPM header -> 320 180
+  camera remained 640x360
+  scene remained 640x360
+  240-frame gameplay parity retained
+
+DDSL2 string verb proof (temporary injected rule, then restored):
+  screen_scale integer
+  -> scale=integer
+  -> presentation=160,90,640x360 in 960x540 output
+
+DDSL2 two-value verb proof (temporary injected rule, then restored):
+  video_resolution 320 180
+  -> video=320x180
+  -> PPM=320x180
+  -> camera=640x360
+  -> scene=640x360
+
+Didactic actor_motion.ddsl2 restored SHA-256:
+  038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+
+Full-engine ASan+UBSan:
+  compilation was attempted twice but did not finish within the per-call execution limit; no sanitizer diagnostic was emitted before timeout. The new display stack itself passed ASan+UBSan.
+
+Win32:
+  provider and presentation path wired; native execution not available in this Linux environment.
+
+Pre-existing baseline issue:
+  nakama_camera_dsl references missing nkd_build.h. v6.37 baseline reproduces this independently of v6.38. Validation/build scripts visibly skip that vendor if the header is absent; files are preserved.

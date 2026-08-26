@@ -1,0 +1,28 @@
+# ScreenLang RenPy Subset v0.5 smoke example.
+# Unknown symbolic conditions stay truthy in ui-run by default so embedders
+# can expand/evaluate them later with host callbacks.
+
+style hud_text:
+    color "#ccffcc"
+    size 18
+
+style danger_text is hud_text:
+    color "#ff4444"
+
+screen hud(player_hp, max_hp, has_weapon) tag hud zorder 100 modal False:
+    default page = "main"
+    default ticks = 0
+    frame xpos 8 ypos 8 xsize 320 ysize 180 padding 8 background "#0008":
+        vbox spacing 4:
+            text "HUD" style hud_text
+            if has_weapon:
+                text "Armed" color "#aaffaa"
+            elif wearing_armor:
+                text "Protected" color "#aaaaff"
+            else:
+                text "Safe" color "#ffffff"
+            if player_hp < 20:
+                text "Danger" style danger_text
+            textbutton "Stats" action SetScreenVariable("page", "stats")
+            textbutton "Tick" action [IncrementScreenVariable("ticks"), ToggleScreenVariable("blink")]
+            bar value player_hp range max_hp xsize 220 released NullAction()

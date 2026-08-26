@@ -1,0 +1,542 @@
+--- a/src/prlp2d_runner.c
++++ b/src/prlp2d_runner.c
+@@ -28,6 +28,24 @@
+ #include <math.h>
+ #include <time.h>
+ 
++#if !defined(_MSC_VER)
++#  if !defined(__STDC_VERSION__) || (__STDC_VERSION__ < 199901L)
++int snprintf(char *str, size_t size, const char *format, ...);
++#  endif
++#endif
++
++#if defined(_MSC_VER)
++#define PRLP2D_SNPRINTF _snprintf
++#else
++#define PRLP2D_SNPRINTF snprintf
++#endif
++
++#if defined(__GNUC__) || defined(__clang__)
++#define PRLP2D_UNUSED_FN __attribute__((unused))
++#else
++#define PRLP2D_UNUSED_FN
++#endif
++
+ #define HF_USE_FIXED 1
+ #define GX2_REAL_TYPE float
+ #define RENDIMENTAL_ENABLE_OPENGL 0
+@@ -100,6 +118,8 @@
+ #define PRLP2D_GRID_COLS 64
+ #define PRLP2D_GRID_ROWS 64
+ #define PRLP2D_MAX_FPI 96
++#define PRLP2D_FPI_HURT_COOLDOWN_FRAMES 36
++#define PRLP2D_FPI_PLAYER_IFRAMES 24
+ #define PRLP2D_MAX_API 96
+ #define PRLP2D_MAX_GFO_SRC (128UL * 1024UL)
+ #define PRLP2D_GFO_MEM (4UL * 1024UL * 1024UL)
+@@ -455,6 +475,7 @@
+     FPI_Context *ctx;
+     int state;
+     int timer;
++    int hurt_cooldown;
+ } PRLP2D_FPI_Slot;
+ 
+ typedef struct PRLP2D_FPI_Tick {
+@@ -820,7 +841,8 @@
+     if (!out || cap == 0u) return;
+     if (!prefix || !*prefix) prefix = "entity";
+     prlp2d_copy(safe_prefix, prefix, sizeof(safe_prefix));
+-    sprintf(serialbuf, "%lu", serial);
++    PRLP2D_SNPRINTF(serialbuf, sizeof(serialbuf), "%lu", serial);
++    serialbuf[sizeof(serialbuf) - 1u] = '\0';
+     prlp2d_copy(out, safe_prefix, cap);
+     strncat(out, "_", cap - strlen(out) - 1u);
+     strncat(out, serialbuf, cap - strlen(out) - 1u);
+@@ -1052,7 +1074,7 @@
+     }
+ }
+ 
+-static ecs_entity prlp2d_gk_entity_from_hit(PRLP2D_App *app, int hit_id)
++static PRLP2D_UNUSED_FN ecs_entity prlp2d_gk_entity_from_hit(PRLP2D_App *app, int hit_id)
+ {
+     ecs_entity e;
+     e = ecs_entity_null();
+@@ -1165,7 +1187,8 @@
+ {
+     char buf[32];
+     if (!app || !name) return;
+-    sprintf(buf, "%d", v ? 1 : 0);
++    PRLP2D_SNPRINTF(buf, sizeof(buf), "%d", v ? 1 : 0);
++    buf[sizeof(buf) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, name, buf);
+ }
+ 
+@@ -1564,12 +1587,14 @@
+     while (*p && isspace((unsigned char)*p)) ++p;
+     if (sscanf(p, "Clsn1[%d] = %d,%d,%d,%d", &idx, &x1, &y1, &x2, &y2) == 5 ||
+         sscanf(p, "Clsn1[%d]=%d,%d,%d,%d", &idx, &x1, &y1, &x2, &y2) == 5) {
+-        sprintf(name, "air_hit_%d", idx);
++        PRLP2D_SNPRINTF(name, sizeof(name), "air_hit_%d", idx);
++        name[sizeof(name) - 1u] = '\0';
+         return prlp2d_hbx_create_box(app, e, name, HBX_ROLE_HIT, x1, y1, x2, y2);
+     }
+     if (sscanf(p, "Clsn2[%d] = %d,%d,%d,%d", &idx, &x1, &y1, &x2, &y2) == 5 ||
+         sscanf(p, "Clsn2[%d]=%d,%d,%d,%d", &idx, &x1, &y1, &x2, &y2) == 5) {
+-        sprintf(name, "air_hurt_%d", idx);
++        PRLP2D_SNPRINTF(name, sizeof(name), "air_hurt_%d", idx);
++        name[sizeof(name) - 1u] = '\0';
+         return prlp2d_hbx_create_box(app, e, name, HBX_ROLE_HURT, x1, y1, x2, y2);
+     }
+     return 1;
+@@ -1852,9 +1877,11 @@
+         if (hp->hp < 0) hp->hp = 0;
+     }
+     if (victim.index < PRLP2D_MAX_ENTITIES && app->comp_name[victim.index].name[0]) {
+-        sprintf(fkey, "%s.hp", app->comp_name[victim.index].name);
++        PRLP2D_SNPRINTF(fkey, sizeof(fkey), "%s.hp", app->comp_name[victim.index].name);
++        fkey[sizeof(fkey) - 1u] = '\0';
+         flagstore_set_int(&app->flags, fkey, (long)hp->hp);
+-        sprintf(fkey, "%s.health", app->comp_name[victim.index].name);
++        PRLP2D_SNPRINTF(fkey, sizeof(fkey), "%s.health", app->comp_name[victim.index].name);
++        fkey[sizeof(fkey) - 1u] = '\0';
+         flagstore_set_int(&app->flags, fkey, (long)hp->hp);
+     }
+     dead = (hp->hp <= 0);
+@@ -2032,7 +2059,8 @@
+     flagstore_set_int(&app->flags, "hbx.push", app->hbx_last_push);
+     flagstore_set_int(&app->flags, "hbx.parry", app->hbx_last_parry);
+     flagstore_set_int(&app->flags, "hbx.damage", app->hbx_last_damage);
+-    sprintf(buf, "%d", app->hbx_global_hitstop);
++    PRLP2D_SNPRINTF(buf, sizeof(buf), "%d", app->hbx_global_hitstop);
++    buf[sizeof(buf) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, "hitstop", buf);
+ }
+ 
+@@ -2147,7 +2175,7 @@
+     return (int)((v - (long)PRLP2D_MOTION_ONE / 2L) / (long)PRLP2D_MOTION_ONE);
+ }
+ 
+-static int prlp2d_motion_floor_fp_to_int(long v)
++static PRLP2D_UNUSED_FN int prlp2d_motion_floor_fp_to_int(long v)
+ {
+     if (v >= 0L) return (int)(v / (long)PRLP2D_MOTION_ONE);
+     return (int)(-(((-v) + (long)PRLP2D_MOTION_ONE - 1L) / (long)PRLP2D_MOTION_ONE));
+@@ -2695,7 +2723,7 @@
+     return 1;
+ }
+ 
+-static int prlp2d_sprite_load_tga(PRLP2D_App *app, const char *name, const char *path, int frame_w, int frame_h)
++static PRLP2D_UNUSED_FN int prlp2d_sprite_load_tga(PRLP2D_App *app, const char *name, const char *path, int frame_w, int frame_h)
+ {
+     return prlp2d_sprite_load_asset(app, name, path, frame_w, frame_h);
+ }
+@@ -3436,28 +3464,38 @@
+     press = input_button_pressed(&app->input, idx) ? "1" : "0";
+     released = input_button_released(&app->input, idx) ? "1" : "0";
+ 
+-    sprintf(key, "key-%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key-%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, down);
+ 
+-    sprintf(key, "key.down.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.down.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, down);
+-    sprintf(key, "key.hold.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.hold.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, hold);
+-    sprintf(key, "key.held.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.held.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, hold);
+ 
+-    sprintf(key, "key.press.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.press.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, press);
+-    sprintf(key, "key.pressed.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.pressed.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, press);
+ 
+-    sprintf(key, "key.release.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.release.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, released);
+-    sprintf(key, "key.released.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.released.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, released);
+ 
+-    sprintf(frames, "%u", (unsigned int)input_button_down_frames(&app->input, idx));
+-    sprintf(key, "key.frames.%s", name);
++    PRLP2D_SNPRINTF(frames, sizeof(frames), "%u", (unsigned int)input_button_down_frames(&app->input, idx));
++    frames[sizeof(frames) - 1u] = '\0';
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.frames.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, frames);
+ }
+ 
+@@ -3473,22 +3511,31 @@
+     press = (app->raw_key_down[idx] && !app->raw_key_prev[idx]) ? "1" : "0";
+     released = (!app->raw_key_down[idx] && app->raw_key_prev[idx]) ? "1" : "0";
+ 
+-    sprintf(key, "key.down.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.down.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, hold);
+-    sprintf(key, "key.hold.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.hold.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, hold);
+-    sprintf(key, "key.held.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.held.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, hold);
+-    sprintf(key, "key.press.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.press.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, press);
+-    sprintf(key, "key.pressed.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.pressed.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, press);
+-    sprintf(key, "key.release.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.release.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, released);
+-    sprintf(key, "key.released.%s", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.released.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, released);
+-    sprintf(frames, "%u", (unsigned int)app->raw_key_frames[idx]);
+-    sprintf(key, "key.frames.%s", name);
++    PRLP2D_SNPRINTF(frames, sizeof(frames), "%u", (unsigned int)app->raw_key_frames[idx]);
++    frames[sizeof(frames) - 1u] = '\0';
++    PRLP2D_SNPRINTF(key, sizeof(key), "key.frames.%s", name);
++    key[sizeof(key) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, frames);
+ }
+ 
+@@ -3514,7 +3561,7 @@
+ static ecs_entity prlp2d_ddsl_target_entity(PRLP2D_App *app)
+ {
+     if (!app) return ecs_entity_null();
+-    if (!ecs_entity_is_null(app->ddsl_self)) return app->ddsl_self;
++    if (!ecs_entity_is_null(app->ddsl_self) && ecs_entity_valid(&app->ecs, app->ddsl_self)) return app->ddsl_self;
+     return ecs_entity_null();
+ }
+ 
+@@ -3598,7 +3645,8 @@
+ {
+     char buf[64];
+     if (!app || !name) return;
+-    sprintf(buf, "%ld", v);
++    PRLP2D_SNPRINTF(buf, sizeof(buf), "%ld", v);
++    buf[sizeof(buf) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, name, buf);
+ }
+ 
+@@ -3998,7 +4046,8 @@
+     if (!bvh_run_file(&app->hud.bvh, full, &cb, app, &err)) {
+         char msg[256];
+         char linebuf[32];
+-        sprintf(linebuf, "%d", err.line);
++        PRLP2D_SNPRINTF(linebuf, sizeof(linebuf), "%d", err.line);
++        linebuf[sizeof(linebuf) - 1u] = '\0';
+         prlp2d_copy(msg, "BVH HUD load failed line ", sizeof(msg));
+         strncat(msg, linebuf, sizeof(msg) - strlen(msg) - 1u);
+         strncat(msg, ": ", sizeof(msg) - strlen(msg) - 1u);
+@@ -4047,7 +4096,8 @@
+ {
+     char buf[64];
+     if (!app || !key || !*key) return;
+-    sprintf(buf, "%ld", value);
++    PRLP2D_SNPRINTF(buf, sizeof(buf), "%ld", value);
++    buf[sizeof(buf) - 1u] = '\0';
+     ddsl_store_set(&app->ddsl_store_data, key, buf);
+     flagstore_set_int(&app->flags, key, value);
+ }
+@@ -4056,7 +4106,8 @@
+ {
+     char key[128];
+     if (!app || !prefix || !name || !*name) return;
+-    sprintf(key, "%s.%s", prefix, name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "%s.%s", prefix, name);
++    key[sizeof(key) - 1u] = '\0';
+     prlp2d_tc_store_int(app, key, value);
+ }
+ 
+@@ -4274,14 +4325,18 @@
+     if (id == NS_INVALID_ID) return;
+     if (ns_get_by_id(&app->numsys, id, &v) == NS_OK) {
+         prlp2d_ddsl_store_num_i(app, name, (long)NS_FX_TO_INT(v));
+-        sprintf(key, "num.%s", name);
++        PRLP2D_SNPRINTF(key, sizeof(key), "num.%s", name);
++        key[sizeof(key) - 1u] = '\0';
+         prlp2d_ddsl_store_num_i(app, key, (long)NS_FX_TO_INT(v));
+     }
+-    sprintf(key, "%s_empty", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "%s_empty", name);
++    key[sizeof(key) - 1u] = '\0';
+     prlp2d_ddsl_store_num_i(app, key, (long)ns_is_empty_by_id(&app->numsys, id));
+-    sprintf(key, "%s_full", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "%s_full", name);
++    key[sizeof(key) - 1u] = '\0';
+     prlp2d_ddsl_store_num_i(app, key, (long)ns_is_full_by_id(&app->numsys, id));
+-    sprintf(key, "%s_percent", name);
++    PRLP2D_SNPRINTF(key, sizeof(key), "%s_percent", name);
++    key[sizeof(key) - 1u] = '\0';
+     if (ns_percent_by_id(&app->numsys, id, &v) == NS_OK) prlp2d_ddsl_store_num_i(app, key, (long)NS_FX_TO_PERCENT_INT(v));
+ }
+ 
+@@ -4377,13 +4432,19 @@
+     PRLP2DC_Physics *ph;
+     PRLP2DC_Transform *t;
+     PRLP2DC_GFOData *cg;
++    PRLP2DC_AIData *ai;
+     PRLP2D_HBX_EntityState *st;
+     int i;
++    int ai_slot;
++    int was_ddsl_self;
+     if (!app || ecs_entity_is_null(e) || e.index >= PRLP2D_MAX_ENTITIES) return;
++    if (!ecs_entity_valid(&app->ecs, e)) return;
++    was_ddsl_self = (!ecs_entity_is_null(app->ddsl_self) && app->ddsl_self.index == e.index && app->ddsl_self.generation == e.generation);
+     r = ECS_GET_AS(PRLP2DC_Render, &app->ecs, e, PRLP2D_COMP_RENDER);
+     ph = ECS_GET_AS(PRLP2DC_Physics, &app->ecs, e, PRLP2D_COMP_PHYSICS);
+     t = ECS_GET_AS(PRLP2DC_Transform, &app->ecs, e, PRLP2D_COMP_TRANSFORM);
+     cg = ECS_GET_AS(PRLP2DC_GFOData, &app->ecs, e, PRLP2D_COMP_GFO);
++    ai = ECS_GET_AS(PRLP2DC_AIData, &app->ecs, e, PRLP2D_COMP_AI);
+     if (cg && cg->has && cg->inst_index != 0xFFFFu) {
+         gfo_u16 inst;
+         inst = cg->inst_index;
+@@ -4391,6 +4452,16 @@
+         cg->inst_index = 0xFFFFu;
+         gfo_kill(&app->gfo, inst);
+     }
++    if (ai && ai->enabled) {
++        ai_slot = ai->slot;
++        if (ai_slot >= 0 && ai_slot < PRLP2D_MAX_FPI && app->fpi[ai_slot].ctx) {
++            fpi_destroy(app->fpi[ai_slot].ctx);
++            memset(&app->fpi[ai_slot], 0, sizeof(app->fpi[ai_slot]));
++        }
++        ai->slot = -1;
++        ai->enabled = 0;
++        ai->script[0] = '\0';
++    }
+     if (r) r->visible = 0;
+     if (e.index < PRLP2D_MAX_ENTITIES) {
+         app->comp_name[e.index].name[0] = '\0';
+@@ -4406,8 +4477,12 @@
+             if (st->boxes[i].used && st->boxes[i].handle != HBX_INVALID_HANDLE) hbx_box_destroy(&app->hbx, st->boxes[i].handle);
+         }
+         hbx_body_destroy(&app->hbx, st->body);
+-        memset(st, 0, sizeof(*st));
+     }
++    memset(st, 0, sizeof(*st));
++    prlp2d_entity_vars_clear(app, e);
++    (void)ns_clear_owner(&app->numsys, (ns_owner)e.index);
++    if (was_ddsl_self) app->ddsl_self = ecs_entity_null();
++    ecs_entity_destroy(&app->ecs, e);
+ }
+ 
+ static ecs_entity prlp2d_spawn_projectile_from_self(PRLP2D_App *app, const char *val)
+@@ -4455,10 +4530,10 @@
+     {
+         char b[64];
+         PRLP2DC_Name *owner_name;
+-        sprintf(b, "%d", life); prlp2d_entity_var_set(app, e, "life", b);
+-        sprintf(b, "%d", damage); prlp2d_entity_var_set(app, e, "damage", b);
+-        sprintf(b, "%d", (int)self.index); prlp2d_entity_var_set(app, e, "owner_index", b);
+-        sprintf(b, "%d", (int)self.generation); prlp2d_entity_var_set(app, e, "owner_generation", b);
++        PRLP2D_SNPRINTF(b, sizeof(b), "%d", life); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "life", b);
++        PRLP2D_SNPRINTF(b, sizeof(b), "%d", damage); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "damage", b);
++        PRLP2D_SNPRINTF(b, sizeof(b), "%d", (int)self.index); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "owner_index", b);
++        PRLP2D_SNPRINTF(b, sizeof(b), "%d", (int)self.generation); b[sizeof(b) - 1u] = '\0'; prlp2d_entity_var_set(app, e, "owner_generation", b);
+         owner_name = ECS_GET_AS(PRLP2DC_Name, &app->ecs, self, PRLP2D_COMP_NAME);
+         if (owner_name) {
+             prlp2d_entity_var_set(app, e, "owner_name", owner_name->name);
+@@ -4648,12 +4723,13 @@
+         qe = prlp2d_ddsl_target_entity(app);
+         hit_id = GK89_ID_NONE;
+         qv = prlp2d_gk89_query_self(app, qe, key, val, &hit_id);
+-        sprintf(out, "%d", qv ? 1 : 0);
++        PRLP2D_SNPRINTF(out, sizeof(out), "%d", qv ? 1 : 0);
++        out[sizeof(out) - 1u] = '\0';
+         ddsl_store_set(&app->ddsl_store_data, key, out);
+         flagstore_set_int(&app->flags, key, qv ? 1 : 0);
+         if (prlp2d_streq(key, "place_meeting")) ddsl_store_set(&app->ddsl_store_data, "place_meeting", out);
+         if (prlp2d_streq(key, "place_free") || prlp2d_streq(key, "can_move")) ddsl_store_set(&app->ddsl_store_data, "place_free", out);
+-        if (hit_id != GK89_ID_NONE) { sprintf(out, "%d", hit_id); ddsl_store_set(&app->ddsl_store_data, "instance_hit_id", out); }
++        if (hit_id != GK89_ID_NONE) { PRLP2D_SNPRINTF(out, sizeof(out), "%d", hit_id); out[sizeof(out) - 1u] = '\0'; ddsl_store_set(&app->ddsl_store_data, "instance_hit_id", out); }
+         return 1;
+     }
+     if (prlp2d_streq(key, "sprite_auto") || prlp2d_streq(key, "asset_auto") || prlp2d_streq(key, "sprite_asset") ||
+@@ -4777,14 +4853,14 @@
+     if (!out || cap == 0u) return;
+     out[0] = '\0';
+     if (!v) return;
+-    if (v->t == GFO_VAL_I32) sprintf(out, "%ld", (long)v->v.i);
+-    else if (v->t == GFO_VAL_BOOL) sprintf(out, "%lu", (unsigned long)v->v.b);
++    if (v->t == GFO_VAL_I32) { PRLP2D_SNPRINTF(out, cap, "%ld", (long)v->v.i); out[cap - 1u] = '\0'; }
++    else if (v->t == GFO_VAL_BOOL) { PRLP2D_SNPRINTF(out, cap, "%lu", (unsigned long)v->v.b); out[cap - 1u] = '\0'; }
+     else if (v->t == GFO_VAL_STR || v->t == GFO_VAL_PATH) {
+         n = v->v.s.len;
+         if (n >= cap) n = cap - 1u;
+         memcpy(out, v->v.s.ptr, n);
+         out[n] = '\0';
+-    } else if (v->t == GFO_VAL_SYM) sprintf(out, "#%u", (unsigned int)v->v.sym);
++    } else if (v->t == GFO_VAL_SYM) { PRLP2D_SNPRINTF(out, cap, "#%u", (unsigned int)v->v.sym); out[cap - 1u] = '\0'; }
+ }
+ 
+ static void prlp2d_gfo_value_to_cstr_resolve(PRLP2D_App *app, const gfo_value *v, char *out, size_t cap)
+@@ -4836,6 +4912,7 @@
+     char var_name[64];
+     char var_value[128];
+     int vi[4];
++    if (!app || !name || ecs_entity_is_null(e) || e.index >= PRLP2D_MAX_ENTITIES || !ecs_entity_valid(&app->ecs, e)) return;
+     r = ECS_GET_AS(PRLP2DC_Render, &app->ecs, e, PRLP2D_COMP_RENDER);
+     t = ECS_GET_AS(PRLP2DC_Transform, &app->ecs, e, PRLP2D_COMP_TRANSFORM);
+     sp = ECS_GET_AS(PRLP2DC_Sprite, &app->ecs, e, PRLP2D_COMP_SPRITE);
+@@ -5010,7 +5087,8 @@
+     } else if ((prlp2d_streq(name, "num_set") || prlp2d_streq(name, "num_add") || prlp2d_streq(name, "num_sub") || prlp2d_streq(name, "num_max")) && argc >= 2) {
+         char cmdv[160];
+         prlp2d_gfo_value_to_cstr_resolve(app, &argv[0], arg0, sizeof(arg0));
+-        sprintf(cmdv, "%s %d", arg0, (int)argv[1].v.i);
++        PRLP2D_SNPRINTF(cmdv, sizeof(cmdv), "%s %d", arg0, (int)argv[1].v.i);
++        cmdv[sizeof(cmdv) - 1u] = '\0';
+         (void)prlp2d_numsys_handle_command(app, name, cmdv);
+     } else if (prlp2d_streq(name, "init_projectile")) {
+         if (r) { r->r = 255; r->g = 220; r->b = 70; r->a = 255; }
+@@ -5058,12 +5136,14 @@
+     char name[128];
+     ecs_entity e;
+     app = (PRLP2D_App*)user;
++    if (!app || self >= PRLP2D_MAX_ENTITIES) return;
+     n = gfo_sym_name_by_id(&app->gfo.sym, inv_id);
+     if (n.len >= sizeof(name)) n.len = sizeof(name) - 1u;
+     memcpy(name, n.ptr, n.len);
+     name[n.len] = '\0';
+     e.index = (ecs_u16)self;
+     e.generation = app->ecs.generations[e.index];
++    if (!ecs_entity_valid(&app->ecs, e)) return;
+     prlp2d_gfo_apply_invoker(app, name, e, argv, argc);
+ }
+ 
+@@ -5074,12 +5154,14 @@
+     char name[128];
+     ecs_entity e;
+     app = (PRLP2D_App*)user;
++    if (!app || self >= PRLP2D_MAX_ENTITIES) return;
+     n = gfo_sym_name_by_id(&app->gfo.sym, hnd_id);
+     if (n.len >= sizeof(name)) n.len = sizeof(name) - 1u;
+     memcpy(name, n.ptr, n.len);
+     name[n.len] = '\0';
+     e.index = (ecs_u16)self;
+     e.generation = app->ecs.generations[e.index];
++    if (!ecs_entity_valid(&app->ecs, e)) return;
+     if (prlp2d_streq(name, "solid_body")) {
+         PRLP2DC_Physics *ph;
+         ph = ECS_GET_AS(PRLP2DC_Physics, &app->ecs, e, PRLP2D_COMP_PHYSICS);
+@@ -5098,6 +5180,7 @@
+     char script[512];
+     gfo_str n;
+     app = (PRLP2D_App*)user;
++    if (!app || self >= PRLP2D_MAX_ENTITIES) return;
+     n = gfo_sym_name_by_id(&app->gfo.sym, lang_id);
+     if (n.len >= sizeof(name)) n.len = sizeof(name) - 1u;
+     memcpy(name, n.ptr, n.len);
+@@ -5111,6 +5194,7 @@
+         old_self = app->ddsl_self;
+         app->ddsl_self.index = (ecs_u16)self;
+         app->ddsl_self.generation = app->ecs.generations[app->ddsl_self.index];
++        if (!ecs_entity_valid(&app->ecs, app->ddsl_self)) { app->ddsl_self = old_self; return; }
+         prlp2d_ddsl_sync_input_store(app);
+         prlp2d_gk89_sync_ddsl_self(app, app->ddsl_self);
+         prlp2d_hbx_sync_ddsl_self(app, app->ddsl_self);
+@@ -5434,19 +5518,28 @@
+     ecs_entity plr;
+     PRLP2DC_Health *hp;
+     int dmg;
++    int slot;
+     (void)bind_user;
+     (void)act_id;
+     tick = (PRLP2D_FPI_Tick*)user;
+-    if (!tick) return;
++    if (!tick || !tick->app) return;
++    slot = tick->slot;
++    if (slot >= 0 && slot < PRLP2D_MAX_FPI && tick->app->fpi[slot].hurt_cooldown > 0) return;
+     dmg = 1;
+     if (v && v->has) dmg = v->is_int ? v->i : atoi(v->s);
++    if (dmg <= 0) dmg = 1;
+     if (prlp2d_fpi_distance_to_player(tick->app, tick->ent) > 30) return;
+     plr = prlp2d_find_entity(tick->app, "player");
+     if (ecs_entity_is_null(plr)) plr = prlp2d_find_entity_by_type(tick->app, "player");
+     if (ecs_entity_is_null(plr)) return;
++    if (plr.index < PRLP2D_MAX_ENTITIES && tick->app->hbx_state[plr.index].invuln_frames > 0) return;
+     hp = ECS_GET_AS(PRLP2DC_Health, &tick->app->ecs, plr, PRLP2D_COMP_HEALTH);
+     if (hp) {
+         (void)prlp2d_entity_apply_damage(tick->app, plr, dmg, tick->ent);
++        if (slot >= 0 && slot < PRLP2D_MAX_FPI) tick->app->fpi[slot].hurt_cooldown = PRLP2D_FPI_HURT_COOLDOWN_FRAMES;
++        if (plr.index < PRLP2D_MAX_ENTITIES && tick->app->hbx_state[plr.index].invuln_frames < PRLP2D_FPI_PLAYER_IFRAMES) {
++            tick->app->hbx_state[plr.index].invuln_frames = PRLP2D_FPI_PLAYER_IFRAMES;
++        }
+     }
+ }
+ 
+@@ -5494,6 +5587,7 @@
+     fpi_bind_act(ctx, "movefore", prlp2d_fpi_act_movefore, app);
+     fpi_bind_act(ctx, "moveback", prlp2d_fpi_act_moveback, app);
+     fpi_bind_act(ctx, "hurtplayer", prlp2d_fpi_act_hurtplayer, app);
++    fpi_bind_act(ctx, "damageplr", prlp2d_fpi_act_hurtplayer, app);
+     fpi_bind_act(ctx, "affectplr", prlp2d_fpi_act_hurtplayer, app);
+     fpi_bind_act(ctx, "animate", prlp2d_fpi_act_noop, app);
+     fpi_bind_act(ctx, "runfpidefault", prlp2d_fpi_act_noop, app);
+@@ -5506,6 +5600,7 @@
+     app->fpi[i].ctx = ctx;
+     app->fpi[i].state = 0;
+     app->fpi[i].timer = 0;
++    app->fpi[i].hurt_cooldown = 0;
+     ai = ECS_ASSIGN_AS(PRLP2DC_AIData, &app->ecs, ent, PRLP2D_COMP_AI);
+     if (ai) {
+         ai->slot = i;
+@@ -5522,6 +5617,7 @@
+     for (i = 0; i < PRLP2D_MAX_FPI; ++i) {
+         if (!app->fpi[i].used || !app->fpi[i].ctx) continue;
+         if (!ecs_entity_valid(&app->ecs, app->fpi[i].ent)) continue;
++        if (app->fpi[i].hurt_cooldown > 0) app->fpi[i].hurt_cooldown -= 1;
+         tick.app = app;
+         tick.slot = i;
+         tick.ent = app->fpi[i].ent;
+@@ -6087,7 +6183,8 @@
+             prlp2d_hud_draw_waveform(app, gr, n, x, y);
+         } else if (n->type == PRLP2D_HUD_NODE_TEXT) {
+             val = prlp2d_hud_bind_value(app, n->bind, 0);
+-            sprintf(label, "%ld", val);
++            PRLP2D_SNPRINTF(label, sizeof(label), "%ld", val);
++            label[sizeof(label) - 1u] = '\0';
+             c.value = GR_COLOR_VALUE_RGBA(n->r, n->g, n->b, (n->a * app->hud.alpha_milli) / 1000);
+             prlp2d_draw_tiny_text(gr, x, y, label, c);
+         } else {
+@@ -6674,7 +6771,7 @@
+ {
+     int i;
+     for (i = 0; i < PRLP2D_MAX_FPI; ++i) {
+-        if (app->fpi[i].used && app->fpi[i].ctx) {
++        if (app->fpi[i].ctx) {
+             fpi_destroy(app->fpi[i].ctx);
+             app->fpi[i].ctx = 0;
+         }
+@@ -6798,8 +6895,8 @@
+     (void)prlp2d_write_ppm(&app, app.preview_path);
+     if (app.test_projectiles) {
+         printf("PinkRoseLittlePixel2DEngine projectile regression: spawned=%d hits=%d owner_ignored=%d\n", app.projectile_spawn_count, app.projectile_hit_count, app.projectile_owner_ignore_count);
+-        if (app.projectile_spawn_count <= 0 || app.projectile_hit_count <= 0) {
+-            fprintf(stderr, "Projectile regression failed: expected at least one spawn and one hit.\n");
++        if (app.projectile_spawn_count < 5 || app.projectile_hit_count < 5) {
++            fprintf(stderr, "Projectile regression failed: expected at least five spawns and five hits.\n");
+             prlp2d_app_shutdown(&app);
+             return 2;
+         }

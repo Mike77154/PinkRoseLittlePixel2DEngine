@@ -1,0 +1,18 @@
+# nakama camera DSL demo
+# bloques faciles: ':' abre, 'end' cierra; la indentacion es opcional
+
+scene:
+  viewport 320 240
+  camera main perspective 70 1 256
+  pos main 0 2 -10
+  lookat main 0 0 0
+  zoom main 1
+  let t 0
+end
+
+tick:
+  add t 1/4
+  yaw main 2
+  move main 0 0 1/10
+  print t
+end

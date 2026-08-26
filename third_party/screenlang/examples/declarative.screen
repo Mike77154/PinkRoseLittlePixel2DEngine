@@ -1,0 +1,8 @@
+# Declarative blocks: indentation is ignored; ':' opens and end/end N closes.
+screen inventory:
+frame xpos 20 ypos 20:
+vbox:
+text "Items"
+textbutton
+"Use" action use_selected
+end 3

@@ -1,0 +1,46 @@
+PinkRoseLittlePixel2DEngine v6.33 IMGCC0 STRICT CUTOVER — VALIDATION
+===================================================
+
+CUTOVER
+- Previous third_party/imgcc0 vendor replaced wholesale by imgcc0 0.6.0 ZRAGF cutover.
+- Engine active imgcc0 source list matches vendor Makefile active LIB_SOURCES: 125/125.
+- zlib_shim.c is not in the active source lists.
+- png_zlib.c is not in the active source lists.
+- imgcc0 engine flags: -std=c89 -pedantic-errors.
+
+IMGCC0 0.6.0 VALIDATION
+- protocol-audit: PASS (166 active C/header files)
+- dynamic-allocation calls in strict image build: none
+- floating types in strict image build: none
+- explicit 64-bit integer types in strict image build: none
+- C89 build: PASS
+- historical frame regression: PASS 13/13 byte-identical frame outputs
+- vendor adapter parity: PASS 9/9 byte-identical canonical outputs
+- PSD adapter parity: PASS 24/24 byte-identical canonical outputs
+- ZRAGF image compatibility: PASS
+- TIFF suite through ZRAGF: PASS
+- vendor verification: PNG/DDS/BMP/PCX/PSD PASS; ZRAGF repaired manifest PASS
+
+ENGINE VALIDATION
+- clean Linux C89 build: PASS
+- 240-frame smoke: PASS
+  projectiles=9 hits=0 pickups=1
+  gx2d_writes=1394 ddsl_emits=914
+  fluidum=15/15
+- 6000-frame stress: PASS
+  projectiles=9 hits=0 pickups=1
+  fpi_ticks=429 gkin_queries=18000
+  gx2d_writes=24434 ddsl_emits=12434
+  fluidum=15/15
+- ASan + UBSan full-engine 6000-frame run: PASS
+  no sanitizer aborts or leak report
+- active imgcc0 object unresolved-symbol scan: no malloc/calloc/realloc/free or watched libm imports
+
+REGRESSION GUARD
+- game/scripts/actor_motion.ddsl2 SHA-256:
+  038c0f2a75c887b119fcaecfbffd741ff8317ab3bd4c6f43a93264bf24170265
+- CpCwallslideandjump89 remains vendorized/providerized and unused by the didactic MMX DDSL2 script.
+
+PLATFORM NOTE
+- Win32/MSYS2 build script updated for strict imgcc0 C89 flags and passed bash syntax validation.
+- Win32 executable was not built/executed in this Linux environment because a MinGW cross-toolchain is not installed here.
